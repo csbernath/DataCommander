@@ -897,7 +897,7 @@ Please wait...";
 
         _tabControl.SelectedTab = _messagesTabPage;
         _messagesTextBox.Clear();
-        SetStatusbarPanelText(null);
+        SetStatusbarPanelText(null, null);
 
         if (_dataAdapter == null)
         {

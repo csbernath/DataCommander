@@ -2213,7 +2213,7 @@ Please wait...";
     [DllImport("user32.dll")]
     private static extern int SendMessage(IntPtr hwnd, int msg, IntPtr wParam, ref Tchittestinfo lParam);
 
-    private void SetStatusbarPanelText(string? text, StatusbarPanelTextIcon statusbarPanelTextIcon)
+    private void SetStatusbarPanelText(string? text, StatusbarPanelTextIcon? statusbarPanelTextIcon)
     {
         _sbPanelText.Text = text;
 
@@ -2223,6 +2223,7 @@ Please wait...";
             {
                 StatusbarPanelTextIcon.Info => StockIconBitmapRepository.GetStockIconBitmap(StockIconId.Info),
                 StatusbarPanelTextIcon.Warning => StockIconBitmapRepository.GetStockIconBitmap(StockIconId.Warning),
+                null => null,
                 _ => throw new ArgumentOutOfRangeException(nameof(statusbarPanelTextIcon), statusbarPanelTextIcon, null)
             };
 
