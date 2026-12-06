@@ -9,12 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Assertions\Foundation.Assertions.csproj" />
-    <ProjectReference Include="..\Collections\Foundation.Collections.csproj" />
-    <ProjectReference Include="..\Configuration\Foundation.Configuration.csproj" />
     <ProjectReference Include="..\Core\Foundation.Core.csproj" />
-    <ProjectReference Include="..\Linq\Foundation.Linq.csproj" />
-    <ProjectReference Include="..\Log\Foundation.Log.csproj" />
   </ItemGroup>
 
 </Project>
