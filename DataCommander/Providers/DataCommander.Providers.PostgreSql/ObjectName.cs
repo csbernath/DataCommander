@@ -1,6 +1,6 @@
 ﻿using System.Text;
 using DataCommander.Api;
-using Microsoft.Data.SqlClient;
+using Npgsql;
 
 namespace DataCommander.Providers.PostgreSql;
 
@@ -30,7 +30,6 @@ internal sealed class ObjectName(SqlObject sqlObject, string schemaName, string 
         get
         {
             var stringBuilder = new StringBuilder();
-            var sqlCommandBuilder = new SqlCommandBuilder();
 
             if (schemaName != null)
             {
@@ -55,7 +54,7 @@ internal sealed class ObjectName(SqlObject sqlObject, string schemaName, string 
 
         if (unquotedIdentifier.IndexOfAny(['.', '-']) >= 0)
         {
-            quotedIdentifier = new SqlCommandBuilder().QuoteIdentifier(unquotedIdentifier);
+            quotedIdentifier = new NpgsqlCommandBuilder().QuoteIdentifier(unquotedIdentifier);
         }
         else
         {

@@ -1,7 +1,6 @@
 ﻿using System.IO;
 using System.Linq;
 using System.Text;
-using Microsoft.Data.SqlClient;
 
 namespace DataCommander.Providers.PostgreSql;
 
@@ -28,7 +27,6 @@ internal sealed class DatabaseObjectMultipartName
             var parts = parser.Parse().ToArray();
 
             var i = parts.Length - 1;
-            var commandBuilder = new SqlCommandBuilder();
 
             if (i >= 0)
             {
