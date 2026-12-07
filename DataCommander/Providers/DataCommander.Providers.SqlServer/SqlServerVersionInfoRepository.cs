@@ -71,9 +71,11 @@ internal static class SqlServerVersionInfoRepository
         new("16.00.1165", "5073031 Security update for SQL Server 2022 GDR: January 13, 2026"),
         new("16.00.4100", "5033592 Security update for SQL Server 2022 CU10: January 9, 2024"),
         new("16.00.4262", "5101347 Security update for SQL Server 2022 CU25: July 14, 2026"),
+        new("16.00.4305", "5126934 Security update for SQL Server 2022 CU27: October 13, 2026"),
         new("17.00.0925", "Microsoft SQL Server 2025 Release Candidate 1 (RC 1), 2025-09-16"),
         new("17.00.1000", "Microsoft SQL Server 2025 RTM, 2025-11-18"),
         new("17.00.1105", "5077468 Security update for SQL Server 2025 GDR: March 10, 2026"),
-        new("17.00.1110", "5084814 Security update for SQL Server 2025 GDR: April 14, 2026")
+        new("17.00.1110", "5084814 Security update for SQL Server 2025 GDR: April 14, 2026"),
+        new("17.00.1155", "5132748 Security update for SQL Server 2025 GDR: November 10, 2026")
     }.ToDictionary(i => i.Version);
 }
