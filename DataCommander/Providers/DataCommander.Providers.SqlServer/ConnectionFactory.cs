@@ -21,7 +21,7 @@ public static class ConnectionFactory
             Pooling = true,
             MaxPoolSize = 10,
             CommandTimeout = 8,
-            ConnectTimeout = 5
+            // ConnectTimeout = 5
         };
         return sqlConnectionStringBuilder.ConnectionString;
     }
