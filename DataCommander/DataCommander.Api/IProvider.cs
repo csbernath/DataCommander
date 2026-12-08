@@ -20,7 +20,7 @@ public interface IProvider
     IObjectExplorer? CreateObjectExplorer();
     void ClearCompletionCache();
     string CommandToString(IDbCommand command);
-    string? GetConnectionName(string? connectionName, string? userId, IDbConnection connection);    
+    Task<string?> GetConnectionName(string? connectionName, string? userId, IDbConnection connection, CancellationToken cancellationToken);    
     ConnectionBase CreateConnection(ConnectionStringAndCredential connectionStringAndCredential);
     IDbConnectionStringBuilder CreateConnectionStringBuilder();
     IDataReaderHelper CreateDataReaderHelper(IDataReader dataReader);

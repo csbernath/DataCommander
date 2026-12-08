@@ -1259,7 +1259,8 @@ Please wait...";
     private void SetText()
     {
         var userId = _connectionInfo.ConnectionStringAndCredential.Credential?.UserId;
-        Text = Provider.GetConnectionName(_connectionInfo.ConnectionName, userId, Connection!.Connection);
+        var task = Task.Run(() => Provider.GetConnectionName(_connectionInfo.ConnectionName, userId, Connection!.Connection, CancellationToken.None).Result);
+        Text = task.Result;
 
         // var mainForm = DataCommanderApplication.Instance.MainForm!;
         // mainForm.ActiveMdiChildToolStripTextBox.Text = connectionName;

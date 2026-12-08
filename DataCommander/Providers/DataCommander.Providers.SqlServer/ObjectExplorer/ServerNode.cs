@@ -28,7 +28,9 @@ internal sealed class ServerNode(
             connection.Open();
 
             var userId = ConnectionStringAndCredential.Credential?.UserId;
-            return ConnectionNameProvider.GetConnectionName(connectionName, userId, connection);
+
+            var task = Task.Run(() => ConnectionNameProvider.GetConnectionName(connectionName, userId, connection, CancellationToken.None).Result);
+            return task.Result;
         }
     }
 

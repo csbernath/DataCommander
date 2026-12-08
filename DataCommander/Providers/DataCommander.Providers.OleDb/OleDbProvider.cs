@@ -230,10 +230,8 @@ internal sealed class OleDbProvider : IProvider
     GetTableSchemaResult IProvider.GetTableSchema(IDbConnection connection, string? tableName) => throw new NotImplementedException();
     List<InfoMessage> IProvider.ToInfoMessages(Exception e) => throw new NotImplementedException();
 
-    public string? GetConnectionName(string? connectionName, string? userId, IDbConnection connection)
-    {
-        return null;
-    }
+    public Task<string?> GetConnectionName(string? connectionName, string? userId, IDbConnection connection, CancellationToken cancellationToken) =>
+        Task.FromResult<string?>(null);
 
     ConnectionBase IProvider.CreateConnection(ConnectionStringAndCredential connectionStringAndCredential) =>
         new Connection(connectionStringAndCredential.ConnectionString);

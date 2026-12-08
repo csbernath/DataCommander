@@ -56,10 +56,10 @@ internal sealed class SqlServerProvider : IProvider
     string IProvider.Identifier => ProviderIdentifier.SqlServer;
     DbProviderFactory IProvider.DbProviderFactory => SqlClientFactory.Instance;
 
-    public string? GetConnectionName(string? connectionName, string? userId, IDbConnection connection)
+    public async Task<string?> GetConnectionName(string? connectionName, string? userId, IDbConnection connection, CancellationToken cancellationToken)
     {
         var sqlConnection = (SqlConnection)connection;
-        return ConnectionNameProvider.GetConnectionName(connectionName, userId, sqlConnection);
+        return await ConnectionNameProvider.GetConnectionName(connectionName, userId, sqlConnection, cancellationToken);
     }
 
     ConnectionBase IProvider.CreateConnection(ConnectionStringAndCredential connectionStringAndCredential) => new Connection(connectionStringAndCredential);

@@ -33,7 +33,8 @@ public class MongoProvider : IProvider
 
     public string CommandToString(IDbCommand command) => throw new NotImplementedException();
 
-    public string? GetConnectionName(string? connectionName, string? userId, IDbConnection connection) => connectionName;
+    public Task<string?> GetConnectionName(string? connectionName, string? userId, IDbConnection connection, CancellationToken cancellationToken) =>
+        Task.FromResult(connectionName);
 
     public ConnectionBase CreateConnection(ConnectionStringAndCredential connectionStringAndCredential)
     {

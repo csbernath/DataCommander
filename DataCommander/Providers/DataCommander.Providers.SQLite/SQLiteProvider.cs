@@ -22,7 +22,8 @@ public sealed class SQLiteProvider : IProvider
 
     public string Identifier => ProviderIdentifier.SqLite;
 
-    public string? GetConnectionName(string? connectionName, string? userId, IDbConnection connection) => connection.Database;
+    public Task<string?> GetConnectionName(string? connectionName, string? userId, IDbConnection connection, CancellationToken cancellationToken) =>
+        Task.FromResult(connection.Database);
 
     public ConnectionBase CreateConnection(ConnectionStringAndCredential connectionStringAndCredential) => new Connection(connectionStringAndCredential);
 

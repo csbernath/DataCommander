@@ -40,11 +40,11 @@ internal sealed class PostgreSqlProvider : IProvider
     public IObjectExplorer? CreateObjectExplorer() => new ObjectExplorer.ObjectExplorer();
     void IProvider.ClearCompletionCache() => throw new NotImplementedException();
     string IProvider.CommandToString(IDbCommand command) => throw new NotImplementedException();
-    
-    public string? GetConnectionName(string? connectionName, string? userId, IDbConnection connection)
+
+    public Task<string?> GetConnectionName(string? connectionName, string? userId, IDbConnection connection, CancellationToken cancellationToken)
     {
         var npgsqlConnection = (NpgsqlConnection)connection;
-        return $"{npgsqlConnection.Database}/{npgsqlConnection.UserName}@{npgsqlConnection.Host}:{npgsqlConnection.Port}";
+        return Task.FromResult($"{npgsqlConnection.Database}/{npgsqlConnection.UserName}@{npgsqlConnection.Host}:{npgsqlConnection.Port}");
     }
 
     ConnectionBase IProvider.CreateConnection(ConnectionStringAndCredential connectionStringAndCredential) => new Connection(connectionStringAndCredential);

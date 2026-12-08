@@ -1,28 +1,38 @@
-﻿using Foundation.Data;
+﻿using System.Threading;
+using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
 
 namespace DataCommander.Providers.SqlServer.ObjectExplorer;
 
 internal static class ConnectionNameProvider
 {
-    public static string GetConnectionName(string? connectionName, string? userId, SqlConnection connection)
+    public static async Task<string> GetConnectionName(string? connectionName, string? userId, SqlConnection connection, CancellationToken cancellationToken)
     {
         var sqlConnectionStringBuilder = new SqlConnectionStringBuilder(connection.ConnectionString);
 
         if (string.IsNullOrEmpty(connectionName))
             connectionName = sqlConnectionStringBuilder.DataSource;
-        
+
+        string? serverVersion = null;
         var integratedSecurity = sqlConnectionStringBuilder.IntegratedSecurity;
         if (integratedSecurity)
         {
-            var commanExecutor = connection.CreateCommandExecutor();
-            const string commandText = "select suser_sname()";
-            var createCommandRequest = new CreateCommandRequest(commandText);
-            var scalar = commanExecutor.ExecuteScalar(createCommandRequest);
-            userId = (string)scalar!;
+            const string commandText = @"select
+    serverproperty('ProductVersion'),
+    suser_sname()";
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = commandText;
+                await using (var dataReader = await command.ExecuteReaderAsync(cancellationToken))
+                {
+                    while (await dataReader.ReadAsync(cancellationToken))
+                    {
+                        serverVersion = dataReader.GetString(0);
+                        userId = dataReader.GetString(1);
+                    }
+                }
+            }
         }
-        
-        var serverVersion = connection.ServerVersion;        
 
         return $"{connectionName} (SQL Server {serverVersion} - {userId})";
     }
