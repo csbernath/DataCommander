@@ -59,7 +59,7 @@ internal sealed class LogResultWriter : IResultWriter
 
         var command = asyncDataAdapterCommand.Command;
         const long duration = 0;
-        var header = $"{StopwatchTimeSpan.ToString(duration, 3)} Command[{_commandCount-1}]";
+        var header = $"{StopwatchTimeSpan.ToString(duration, 3)} commands[{_commandCount-1}]";
         var message = $"Before executing reader at line {asyncDataAdapterCommand.LineIndex + 1}...\r\n{command.CommandText}";
         var parameters = command.Parameters;
         if (!parameters.IsNullOrEmpty())
@@ -80,7 +80,7 @@ internal sealed class LogResultWriter : IResultWriter
     void IResultWriter.AfterExecuteReader()
     {
         var duration = Stopwatch.GetTimestamp() - _beforeExecuteReaderTimestamp;
-        var header = $"{StopwatchTimeSpan.ToString(duration, 3)} Command[{_commandCount - 1}]";
+        var header = $"{StopwatchTimeSpan.ToString(duration, 3)} commands[{_commandCount - 1}]";
         var message = "Executing reader...";
         _addInfoMessage(InfoMessageFactory.Create(InfoMessageSeverity.Verbose, header, message));
 
@@ -90,7 +90,7 @@ internal sealed class LogResultWriter : IResultWriter
     void IResultWriter.AfterCloseReader(int affectedRows)
     {
         var duration = Stopwatch.GetTimestamp() - _beforeExecuteReaderTimestamp;
-        var header = $"{StopwatchTimeSpan.ToString(duration, 3)} Command[{_commandCount-1}]";
+        var header = $"{StopwatchTimeSpan.ToString(duration, 3)} commands[{_commandCount-1}]";
         var stringBuilder = new StringBuilder();
         stringBuilder.Append("Reader closed.");
         if (affectedRows >= 0)
@@ -124,7 +124,7 @@ internal sealed class LogResultWriter : IResultWriter
         _rowCount = 0;
 
         var duration = _writeTableBeginTimestamp - _beforeExecuteReaderTimestamp;
-        var header = $"{StopwatchTimeSpan.ToString(duration, 3)} Command[{_commandCount-1}]";
+        var header = $"{StopwatchTimeSpan.ToString(duration, 3)} commands[{_commandCount-1}]";
         var message =
             $"Result[{_tableCount - 1}] has {StringExtensions.SingularOrPlural(schemaTable.Rows.Count, "column", "columns")}.";
         _addInfoMessage(InfoMessageFactory.Create(InfoMessageSeverity.Verbose, header, message));
@@ -259,7 +259,7 @@ internal sealed class LogResultWriter : IResultWriter
     void IResultWriter.FirstRowReadEnd(string[] dataTypeNames)
     {
         var duration = Stopwatch.GetTimestamp() - _firstRowReadBeginTimestamp;
-        var header = $"{StopwatchTimeSpan.ToString(duration, 3)} Command[{_commandCount-1}]";
+        var header = $"{StopwatchTimeSpan.ToString(duration, 3)} commands[{_commandCount-1}]";
         var message = $"Result[{_tableCount - 1}] first row read completed.";
         _addInfoMessage(InfoMessageFactory.Create(InfoMessageSeverity.Verbose, header, message));
     }
@@ -269,7 +269,7 @@ internal sealed class LogResultWriter : IResultWriter
     void IResultWriter.WriteTableEnd()
     {
         var duration = Stopwatch.GetTimestamp() - _writeTableBeginTimestamp;
-        var header = $"{StopwatchTimeSpan.ToString(duration, 3)} Command[{_commandCount - 1}]";
+        var header = $"{StopwatchTimeSpan.ToString(duration, 3)} commands[{_commandCount - 1}]";
         var message =
             $"Result[{_tableCount - 1}] has {StringExtensions.SingularOrPlural(_rowCount, "row", "rows")}.";
         _addInfoMessage(InfoMessageFactory.Create(InfoMessageSeverity.Verbose, header, message));
@@ -283,7 +283,7 @@ internal sealed class LogResultWriter : IResultWriter
     {
         var duration = Stopwatch.GetTimestamp() - _beginTimestamp;
         var header = StopwatchTimeSpan.ToString(duration, 3);
-        var message = $"Query completed {StringExtensions.SingularOrPlural(_commandCount, "command", "commands")}.";
+        var message = $"{StringExtensions.SingularOrPlural(_commandCount, "command", "commands")} completed successfully.";
         _addInfoMessage(InfoMessageFactory.Create(InfoMessageSeverity.Verbose, header, message));
     }
 
