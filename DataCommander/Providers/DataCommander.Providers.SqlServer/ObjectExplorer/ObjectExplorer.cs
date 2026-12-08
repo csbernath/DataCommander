@@ -18,9 +18,13 @@ internal sealed class ObjectExplorer : IObjectExplorer
         _connectionStringAndCredential = connectionStringAndCredential;
     }
 
-    Task<IEnumerable<ITreeNode>> IObjectExplorer.
-        GetChildren(IReadOnlyList<FilterCriterion> filterCriteria, bool refresh, CancellationToken cancellationToken) =>
-        Task.FromResult<IEnumerable<ITreeNode>>([new ServerNode(_connectionName, _connectionStringAndCredential!)]);
+    async Task<IEnumerable<ITreeNode>> IObjectExplorer.GetChildren(IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
+        CancellationToken cancellationToken)
+    {
+        var serverNode = new ServerNode(_connectionName, _connectionStringAndCredential!);
+        await serverNode.InitializeName(cancellationToken);
+        return [serverNode];
+    }
 
     public void InitializeCommand(IDbCommand command)
     {

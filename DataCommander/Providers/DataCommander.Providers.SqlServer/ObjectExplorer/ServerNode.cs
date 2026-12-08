@@ -16,23 +16,23 @@ internal sealed class ServerNode(
     ConnectionStringAndCredential connectionStringAndCredential)
     : ITreeNode
 {
+    private string? _name;
+
+    public async Task InitializeName(CancellationToken cancellationToken)
+    {
+        await using var connection = CreateConnection();
+        await connection.OpenAsync(cancellationToken);
+
+        var userId = ConnectionStringAndCredential.Credential?.UserId;
+
+        _name = await ConnectionNameProvider.GetConnectionName(connectionName, userId, connection, cancellationToken);
+    }
+
     public readonly ConnectionStringAndCredential ConnectionStringAndCredential = connectionStringAndCredential;
 
     public SqlConnection CreateConnection() => ConnectionFactory.CreateConnection(ConnectionStringAndCredential);
 
-    string? ITreeNode.Name
-    {
-        get
-        {
-            using var connection = CreateConnection();
-            connection.Open();
-
-            var userId = ConnectionStringAndCredential.Credential?.UserId;
-
-            var task = Task.Run(() => ConnectionNameProvider.GetConnectionName(connectionName, userId, connection, CancellationToken.None).Result);
-            return task.Result;
-        }
-    }
+    string? ITreeNode.Name => _name;
 
     bool ITreeNode.IsLeaf => false;
 
