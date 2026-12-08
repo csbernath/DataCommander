@@ -9,7 +9,6 @@ public class MarkdownWriter(TextWriter textWriter)
 {
     private static readonly HashSet<char> SpecialCharacters =
     [
-
         AsciiCharacter.Asterisk, AsciiCharacter.Backslash, AsciiCharacter.Backtick, AsciiCharacter.Dot, AsciiCharacter.ExclamationMark,
         AsciiCharacter.LeftAngleBracket, AsciiCharacter.LeftBracket, AsciiCharacter.LeftCurlyBrace, AsciiCharacter.LeftParenthesis, AsciiCharacter.MinusSign,
         AsciiCharacter.Pipe, AsciiCharacter.PlusSign, AsciiCharacter.PoundSign, AsciiCharacter.RightAngleBracket, AsciiCharacter.RightBracket,

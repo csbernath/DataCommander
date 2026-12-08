@@ -1278,6 +1278,9 @@ internal class DataTableEditor : UserControl
 
         menuItem = new ToolStripMenuItem("Copy table as XML", null, HandleCopyTableAsXmlClicked);
         menu.Items.Add(menuItem);
+        
+        menuItem = new ToolStripMenuItem("Copy table as Markdown", null, HandleCopyTableAsMarkdownClicked);
+        menu.Items.Add(menuItem);
 
         menuItem = new ToolStripMenuItem("Edit dataview properties", null, EditDataViewProperties_Click);
         menu.Items.Add(menuItem);
@@ -1295,6 +1298,18 @@ internal class DataTableEditor : UserControl
             menuItem = new ToolStripMenuItem("Unhide all rows", null, HandleUnhideAllRowsClicked);
             menu.Items.Add(menuItem);
         }
+    }
+
+    private void HandleCopyTableAsMarkdownClicked(object? sender, EventArgs e)
+    {
+        var stringBuilder = new StringBuilder();
+        using (var stringWriter = new StringWriter(stringBuilder))
+        {
+            var markdownWriter = new MarkdownWriter(stringWriter);
+            Write(_dataTable.DefaultView, markdownWriter);
+        }
+
+        Clipboard.SetText(stringBuilder.ToString());
     }
 
     private void HandleDataGridCellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
