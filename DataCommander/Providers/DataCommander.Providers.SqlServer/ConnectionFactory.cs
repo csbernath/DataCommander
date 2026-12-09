@@ -18,8 +18,8 @@ public static class ConnectionFactory
         var sqlConnectionStringBuilder = new SqlConnectionStringBuilder(connectionString)
         {
             ApplicationName = "Data Commander",
-            Pooling = true,
-            MaxPoolSize = 10,
+            // Pooling = true,
+            // MaxPoolSize = 10,
             CommandTimeout = 8,
             // ConnectTimeout = 5
         };

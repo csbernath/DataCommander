@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Data;
+using System.Data.Common;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -30,7 +31,8 @@ public class MongoObjectExplorer : IObjectExplorer
         _connectionStringAndCredential = connectionStringAndCredential;
     }
 
-    public async Task<IEnumerable<ITreeNode>> GetChildren(IReadOnlyList<FilterCriterion> filterCriteria, bool refresh, CancellationToken cancellationToken)
+    public async Task<IEnumerable<ITreeNode>> GetChildren(DbConnection connection, IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
+        CancellationToken cancellationToken)
     {
         var connectionString = MongoConnectionStringFactory.Create(ConnectionStringAndCredential);
         using var mongoClient = new MongoClient(connectionString);

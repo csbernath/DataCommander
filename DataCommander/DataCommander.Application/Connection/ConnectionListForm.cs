@@ -176,7 +176,7 @@ internal sealed class ConnectionListForm : Form
         _dataGrid.UserDeletingRow += new DataGridViewRowCancelEventHandler(HandleDataGridUserDeletingRow);
         _dataGrid.DoubleClick += new EventHandler(HandleDataGridDoubleClicked);
         _dataGrid.KeyDown += new KeyEventHandler(HandleDataGridKeyDownPressed);
-        _dataGrid.MouseClick += new MouseEventHandler(dataGrid_MouseClick);
+        _dataGrid.MouseClick += new MouseEventHandler(HandleDataGridMouseClicked);
         // 
         // ConnectionListForm
         // 
@@ -386,7 +386,7 @@ internal sealed class ConnectionListForm : Form
 
     private void MoveUp_Click(object? sender, EventArgs e) => MoveUp();
 
-    private void dataGrid_MouseClick(object? sender, MouseEventArgs e)
+    private void HandleDataGridMouseClicked(object? sender, MouseEventArgs e)
     {
         if (e.Button == MouseButtons.Right)
         {

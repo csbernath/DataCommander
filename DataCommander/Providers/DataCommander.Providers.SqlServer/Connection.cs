@@ -10,12 +10,16 @@ using Foundation.Core;
 using Foundation.Core.ClockAggregate;
 using Foundation.Data;
 using Foundation.Data.SqlClient;
+using Foundation.Log;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Logging;
+using ILogger = Foundation.Log.ILogger;
 
 namespace DataCommander.Providers.SqlServer;
 
 internal sealed class Connection : ConnectionBase
 {
+    private static readonly ILogger Logger = LogFactory.Instance.GetCurrentTypeLog();
     private readonly ConnectionStringAndCredential _connectionStringAndCredential;
     private SqlConnection? _sqlConnection;
 
@@ -94,8 +98,11 @@ internal sealed class Connection : ConnectionBase
 
     public override async Task OpenAsync(CancellationToken cancellationToken)
     {
+        var start = Stopwatch.GetTimestamp();
         ArgumentNullException.ThrowIfNull(_sqlConnection);
         await _sqlConnection.OpenAsync(cancellationToken);
+        var elapsed = Stopwatch.GetTimestamp() - start;
+        Logger.LogTrace(CallerInformation.Create(), $"Elapsed time: {StopwatchTimeSpan.ToString(elapsed, 3)}");
     }
 
     private long _createCommandTimestamp;

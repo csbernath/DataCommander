@@ -153,7 +153,7 @@ Please wait...";
                 MessageBoxCaption.Value, textBoxText, colorTheme);
             var cancellationToken = cancellationTokenSource.Token;
             var children = cancelableOperationForm.Execute(new Task<IEnumerable<ITreeNode>>(() =>
-                _objectExplorer.GetChildren([], true, cancellationToken).Result));
+                _objectExplorer.GetChildren(connection.Connection!, [], true, cancellationToken).Result));
             AddNodes(null, _tvObjectExplorer!.Nodes, children, _objectExplorer.Sortable, startTimestamp);
         }
         else
@@ -1258,9 +1258,10 @@ Please wait...";
 
     private void SetText()
     {
-        var userId = _connectionInfo.ConnectionStringAndCredential.Credential?.UserId;
-        var task = Task.Run(() => Provider.GetConnectionName(_connectionInfo.ConnectionName, userId, Connection!.Connection, CancellationToken.None).Result);
-        Text = task.Result;
+        // TODO
+        // var userId = _connectionInfo.ConnectionStringAndCredential.Credential?.UserId;
+        // var task = Task.Run(() => Provider.GetConnectionName(_connectionInfo.ConnectionName, userId, Connection!.Connection, CancellationToken.None).Result);
+        // Text = task.Result;
 
         // var mainForm = DataCommanderApplication.Instance.MainForm!;
         // mainForm.ActiveMdiChildToolStripTextBox.Text = connectionName;

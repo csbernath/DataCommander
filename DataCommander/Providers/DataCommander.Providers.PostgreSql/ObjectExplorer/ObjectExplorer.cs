@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Common;
 using System.Threading;
 using System.Threading.Tasks;
 using DataCommander.Api;
@@ -12,7 +13,7 @@ namespace DataCommander.Providers.PostgreSql.ObjectExplorer;
 internal sealed class ObjectExplorer : IObjectExplorer
 {
     private ConnectionStringAndCredential? _connectionStringAndCredential;
-    
+
     public NpgsqlConnection CreateConnection() => ConnectionFactory.CreateConnection(_connectionStringAndCredential!);
 
     public NpgsqlConnection CreateConnection(string database)
@@ -30,7 +31,8 @@ internal sealed class ObjectExplorer : IObjectExplorer
     public void SetConnectionStringAndCredential(string? connectionName, ConnectionStringAndCredential connectionStringAndCredential) =>
         _connectionStringAndCredential = connectionStringAndCredential;
 
-    public Task<IEnumerable<ITreeNode>> GetChildren(IReadOnlyList<FilterCriterion> filterCriteria, bool refresh, CancellationToken cancellationToken) =>
+    public Task<IEnumerable<ITreeNode>> GetChildren(DbConnection connection, IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
+        CancellationToken cancellationToken) =>
         Task.FromResult<IEnumerable<ITreeNode>>(
         [
             new DatabaseCollectionNode(this)

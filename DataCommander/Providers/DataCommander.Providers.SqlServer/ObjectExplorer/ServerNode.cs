@@ -1,12 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Common;
+using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using DataCommander.Api;
 using DataCommander.Api.Connection;
+using Foundation.Core;
 using Foundation.Data;
 using Foundation.Diagnostics.Measurement;
+using Foundation.Log;
 using Microsoft.Data.SqlClient;
 
 namespace DataCommander.Providers.SqlServer.ObjectExplorer;
@@ -16,15 +20,12 @@ internal sealed class ServerNode(
     ConnectionStringAndCredential connectionStringAndCredential)
     : ITreeNode
 {
+    private static readonly ILogger Logger = LogFactory.Instance.GetCurrentTypeLog();
     private string? _name;
 
-    public async Task InitializeName(CancellationToken cancellationToken)
+    public async Task InitializeName(DbConnection connection, CancellationToken cancellationToken)
     {
-        await using var connection = CreateConnection();
-        await connection.OpenAsync(cancellationToken);
-
         var userId = ConnectionStringAndCredential.Credential?.UserId;
-
         _name = await ConnectionNameProvider.GetConnectionName(connectionName, userId, connection, cancellationToken);
     }
 

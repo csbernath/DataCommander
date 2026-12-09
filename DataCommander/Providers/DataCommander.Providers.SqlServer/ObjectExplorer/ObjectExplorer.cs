@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Data;
+using System.Data.Common;
 using System.Threading;
 using System.Threading.Tasks;
 using DataCommander.Api;
@@ -18,11 +19,11 @@ internal sealed class ObjectExplorer : IObjectExplorer
         _connectionStringAndCredential = connectionStringAndCredential;
     }
 
-    async Task<IEnumerable<ITreeNode>> IObjectExplorer.GetChildren(IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
+    async Task<IEnumerable<ITreeNode>> IObjectExplorer.GetChildren(DbConnection connection, IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
         CancellationToken cancellationToken)
     {
         var serverNode = new ServerNode(_connectionName, _connectionStringAndCredential!);
-        await serverNode.InitializeName(cancellationToken);
+        await serverNode.InitializeName(connection, cancellationToken);
         return [serverNode];
     }
 

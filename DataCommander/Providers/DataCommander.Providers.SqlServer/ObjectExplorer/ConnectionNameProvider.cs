@@ -1,13 +1,19 @@
-﻿using System.Threading;
+﻿using System.Data.Common;
+using System.Diagnostics;
+using System.Threading;
 using System.Threading.Tasks;
+using Foundation.Log;
 using Microsoft.Data.SqlClient;
 
 namespace DataCommander.Providers.SqlServer.ObjectExplorer;
 
 internal static class ConnectionNameProvider
 {
-    public static async Task<string> GetConnectionName(string? connectionName, string? userId, SqlConnection connection, CancellationToken cancellationToken)
+    private static readonly ILogger Logger = LogFactory.Instance.GetCurrentTypeLog();
+    
+    public static async Task<string> GetConnectionName(string? connectionName, string? userId, DbConnection connection, CancellationToken cancellationToken)
     {
+        var stopwatch = Stopwatch.StartNew();
         var sqlConnectionStringBuilder = new SqlConnectionStringBuilder(connection.ConnectionString);
 
         if (string.IsNullOrEmpty(connectionName))
@@ -33,6 +39,9 @@ internal static class ConnectionNameProvider
                 }
             }
         }
+        
+        stopwatch.Stop();
+        Logger.LogTrace(CallerInformation.Create(), $"ELapsed: {stopwatch.ElapsedMilliseconds} ms");    
 
         return $"{connectionName} (SQL Server {serverVersion} - {userId})";
     }
