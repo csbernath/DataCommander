@@ -194,7 +194,8 @@ Please wait...";
                         textBoxText, _colorTheme);
                     var cancellationToken = cancellationTokenSource.Token;
                     var children = cancelableOperationForm.Execute(
-                        new Task<IEnumerable<ITreeNode>>(() => objectExplorer.GetChildren(Connection!.Connection!, [], true, cancellationToken).Result));
+                        new Task<IEnumerable<ITreeNode>>(() =>
+                            objectExplorer.GetChildren(Connection!.Connection!, [], true, cancellationToken).ToArrayAsync(cancellationToken).Result));
                     var rootNodes = _tvObjectExplorer.Nodes;
                     rootNodes.Clear();
                     AddNodes(null, _tvObjectExplorer.Nodes, children, objectExplorer.Sortable, startTimestamp);

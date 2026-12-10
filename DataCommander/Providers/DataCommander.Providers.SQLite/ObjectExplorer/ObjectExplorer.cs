@@ -15,12 +15,11 @@ internal sealed class ObjectExplorer : IObjectExplorer
     public void SetConnectionStringAndCredential(string? connectionName, ConnectionStringAndCredential connectionStringAndCredential) =>
         _connectionStringAndCredential = connectionStringAndCredential;
 
-    public Task<IEnumerable<ITreeNode>> GetChildren(DbConnection connection, IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
-        CancellationToken cancellationToken) =>
-        Task.FromResult<IEnumerable<ITreeNode>>(
-        [
-            new DatabaseCollectionNode(_connectionStringAndCredential!)
-        ]);
+    public async IAsyncEnumerable<ITreeNode> GetChildren(DbConnection connection, IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
+        CancellationToken cancellationToken)
+    {
+        yield return new DatabaseCollectionNode(_connectionStringAndCredential!);
+    }
 
     public void InitializeCommand(IDbCommand command)
     {

@@ -31,19 +31,20 @@ public class MongoObjectExplorer : IObjectExplorer
         _connectionStringAndCredential = connectionStringAndCredential;
     }
 
-    public async Task<IEnumerable<ITreeNode>> GetChildren(DbConnection connection, IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
+    public async IAsyncEnumerable<ITreeNode> GetChildren(DbConnection connection, IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
         CancellationToken cancellationToken)
     {
         var connectionString = MongoConnectionStringFactory.Create(ConnectionStringAndCredential);
         using var mongoClient = new MongoClient(connectionString);
         var listDatabasesAsyncCursor = await mongoClient.ListDatabasesAsync(cancellationToken);
         var listDatabasesAsyncEnumerable = listDatabasesAsyncCursor.ToAsyncEnumerable();
-        var children = await listDatabasesAsyncEnumerable.Select(database =>
+        var databases = listDatabasesAsyncEnumerable.Select(database =>
         {
             var name = database["name"].AsString;
             return new DatabaseTreeNode(this, name);
-        }).ToArrayAsync(cancellationToken);
-        return children;
+        });
+        await foreach (var database in databases)
+            yield return database;
     }
 
     public void InitializeCommand(IDbCommand command)

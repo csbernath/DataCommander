@@ -19,12 +19,12 @@ internal sealed class ObjectExplorer : IObjectExplorer
         _connectionStringAndCredential = connectionStringAndCredential;
     }
 
-    async Task<IEnumerable<ITreeNode>> IObjectExplorer.GetChildren(DbConnection connection, IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
+    async IAsyncEnumerable<ITreeNode> IObjectExplorer.GetChildren(DbConnection connection, IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
         CancellationToken cancellationToken)
     {
         var serverNode = new ServerNode(_connectionName, _connectionStringAndCredential!);
         await serverNode.InitializeName(connection, cancellationToken);
-        return [serverNode];
+        yield return serverNode;
     }
 
     public void InitializeCommand(IDbCommand command)

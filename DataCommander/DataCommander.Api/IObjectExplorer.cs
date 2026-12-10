@@ -12,7 +12,7 @@ public interface IObjectExplorer
     bool Sortable { get; }
     void SetConnectionStringAndCredential(string? connectionName, ConnectionStringAndCredential connectionStringAndCredential);
 
-    Task<IEnumerable<ITreeNode>> GetChildren(DbConnection connection, IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
+    IAsyncEnumerable<ITreeNode> GetChildren(DbConnection connection, IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
         CancellationToken cancellationToken);
 
     void InitializeCommand(IDbCommand command);

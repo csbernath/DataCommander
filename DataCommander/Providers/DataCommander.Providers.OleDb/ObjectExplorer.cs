@@ -20,14 +20,10 @@ internal sealed class ObjectExplorer(IProvider provider) : IObjectExplorer
     void IObjectExplorer.SetConnectionStringAndCredential(string? connectionName, ConnectionStringAndCredential? connectionStringAndCredential) =>
         _connectionStringAndCredential = connectionStringAndCredential;
 
-    public Task<IEnumerable<ITreeNode>> GetChildren(DbConnection connection, IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
+    public async IAsyncEnumerable<ITreeNode> GetChildren(DbConnection connection, IReadOnlyList<FilterCriterion> filterCriteria, bool refresh,
         CancellationToken cancellationToken)
     {
-        var treeNodes = new ITreeNode[]
-        {
-            new CatalogsNode(_connectionStringAndCredential)
-        };
-        return Task.FromResult<IEnumerable<ITreeNode>>(treeNodes);
+        yield return new CatalogsNode(_connectionStringAndCredential);
     }
 
     public void InitializeCommand(IDbCommand command)
