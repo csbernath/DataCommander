@@ -3,6 +3,8 @@ using System.Data;
 using System.Data.Common;
 using System.Drawing;
 using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using DataCommander.Application.ResultWriter;
 using DataCommander.Api;
@@ -208,8 +210,8 @@ internal static class QueryFormStaticMethods
         return found;
     }
 
-    public static void AddConnectionOpenedInfoMessageToQueryForm(QueryForm queryForm, long elapsedTicks, ConnectionInfo connectionInfo, string providerName,
-        IDbConnectionStringBuilder connectionStringBuilder, ConnectionBase connection)
+    public static async Task AddConnectionOpenedInfoMessageToQueryForm(QueryForm queryForm, long elapsedTicks, ConnectionInfo connectionInfo, string providerName,
+        IDbConnectionStringBuilder connectionStringBuilder, ConnectionBase connection, CancellationToken cancellationToken)
     {
         var stringBuilder = new StringBuilder();
         stringBuilder.Append($@"Connection opened in {StopwatchTimeSpan.ToString(elapsedTicks, 3)} seconds.
@@ -219,7 +221,7 @@ Data source:         {connection.DataSource}
 Database:            {connection.Database}
 Server version:      {connection.ServerVersion}
 ");
-        
+
         connectionStringBuilder.ConnectionString = connectionInfo.ConnectionStringAndCredential.ConnectionString;
         if (connectionStringBuilder.IsKeywordSupported(ConnectionStringKeyword.IntegratedSecurity))
         {
@@ -231,8 +233,8 @@ Server version:      {connection.ServerVersion}
         if (credential != null)
             stringBuilder.AppendLine($@"User ID:             {credential.UserId}");
 
-        stringBuilder.AppendLine(connection.ConnectionInformation);
-        
+        stringBuilder.AppendLine(await connection.GetConnectionInformation(cancellationToken));
+
         var message = stringBuilder.ToString();
 
         var infoMessage = InfoMessageFactory.Create(InfoMessageSeverity.Verbose, null, message);

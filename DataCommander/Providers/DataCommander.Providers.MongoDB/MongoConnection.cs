@@ -47,7 +47,7 @@ public class MongoConnection : ConnectionBase
         }
     }
 
-    public override string? ConnectionInformation => null;
+    public override Task<string?> GetConnectionInformation(CancellationToken cancellationToken) => Task.FromResult<string?>(null);
 
     public override Task<int> GetTransactionCountAsync(CancellationToken cancellationToken) => throw new NotImplementedException();
 }

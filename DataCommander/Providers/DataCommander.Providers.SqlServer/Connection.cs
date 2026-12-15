@@ -32,42 +32,42 @@ internal sealed class Connection : ConnectionBase
     public override string DataSource => _sqlConnection!.DataSource!;
     public override string ServerVersion => _sqlConnection!.ServerVersion!;
 
-    public override string ConnectionInformation
+    public override async Task<string?> GetConnectionInformation(CancellationToken cancellationToken)
     {
-        get
-        {
-            ArgumentNullException.ThrowIfNull(_sqlConnection);
-            var executor = _sqlConnection.CreateCommandExecutor();
-            var commandText = @"select
+        ArgumentNullException.ThrowIfNull(_sqlConnection);
+        var executor = _sqlConnection.CreateCommandAsyncExecutor();
+        var commandText = @"select
     @@version,
     suser_sname()";
-            string? version = null;
-            string? userName = null;
-            executor.ExecuteReader(new ExecuteReaderRequest(commandText), dataReader =>
+        string? version = null;
+        string? userName = null;
+        await executor.ExecuteReaderAsync(
+            new ExecuteReaderRequest(commandText),
+            async (dataReader, cancellationToken) =>
             {
-                while (dataReader.Read())
+                while (await dataReader.ReadAsync(cancellationToken))
                 {
                     version = dataReader.GetString(0);
                     userName = dataReader.GetString(1);
                 }
-            });
-            
-            var serverVersion = _sqlConnection.ServerVersion;
-            var contains = SqlServerVersionInfoRepository.TryGetByVersion(serverVersion, out var sqlServerVersionInfo);
-            var description = contains ? sqlServerVersionInfo!.Name : "(not found)";
+            },
+            cancellationToken);
 
-            var stringBuilder = new StringBuilder();
+        var serverVersion = _sqlConnection.ServerVersion;
+        var contains = SqlServerVersionInfoRepository.TryGetByVersion(serverVersion, out var sqlServerVersionInfo);
+        var description = contains ? sqlServerVersionInfo!.Name : "(not found)";
 
-            var sqlConnectionStringBuilder = new SqlConnectionStringBuilder(_connectionStringAndCredential.ConnectionString);
-            if (sqlConnectionStringBuilder.IntegratedSecurity)
-                stringBuilder.AppendLine($"User name:           {userName}");
+        var stringBuilder = new StringBuilder();
 
-            stringBuilder.AppendLine($"Description:         {description}");
-            stringBuilder.AppendLine($"ServerProcessId:     {_sqlConnection.ServerProcessId}");
+        var sqlConnectionStringBuilder = new SqlConnectionStringBuilder(_connectionStringAndCredential.ConnectionString);
+        if (sqlConnectionStringBuilder.IntegratedSecurity)
+            stringBuilder.AppendLine($"User name:           {userName}");
 
-            stringBuilder.AppendLine(version);
-            return stringBuilder.ToString();
-        }
+        stringBuilder.AppendLine($"Description:         {description}");
+        stringBuilder.AppendLine($"ServerProcessId:     {_sqlConnection.ServerProcessId}");
+
+        stringBuilder.AppendLine(version);
+        return stringBuilder.ToString();
     }
 
     public override async Task<int> GetTransactionCountAsync(CancellationToken cancellationToken)

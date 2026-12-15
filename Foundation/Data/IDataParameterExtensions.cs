@@ -12,7 +12,7 @@ public static class DataParameterExtensions
 
         public void SetValue<T>(DataParameterValue<T> value)
         {
-            ArgumentNullException.ThrowIfNull(parameter, nameof(parameter));
+            ArgumentNullException.ThrowIfNull(parameter);
             Assert.IsInRange(value.Type is DataParameterValueType.Value or DataParameterValueType.Null or DataParameterValueType.Default);
             object? valueObject = value.Type switch
             {

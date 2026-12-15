@@ -28,7 +28,10 @@ internal sealed class Connection : ConnectionBase
 
     public override string ServerVersion => _sqliteConnection.ServerVersion;
 
-    public override string? ConnectionInformation => null;
+    public override Task<string?> GetConnectionInformation(CancellationToken cancellationToken)
+    {
+        return Task.FromResult<string?>(null);
+    }
 
     public override Task<int> GetTransactionCountAsync(CancellationToken cancellationToken) => Task.FromResult(0);
 }

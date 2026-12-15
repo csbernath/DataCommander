@@ -23,13 +23,10 @@ internal sealed class Connection : ConnectionBase
     public override string DataSource => _npgsqlConnection!.DataSource;
     public override string ServerVersion => _npgsqlConnection!.ServerVersion;
 
-    public override string ConnectionInformation
+    public override Task<string?> GetConnectionInformation(CancellationToken cancellationToken)
     {
-        get
-        {
-            ArgumentNullException.ThrowIfNull(_npgsqlConnection);
-            return $"ProcessID:       {_npgsqlConnection.ProcessID}";
-        }
+        ArgumentNullException.ThrowIfNull(_npgsqlConnection);
+        return Task.FromResult($"ProcessID:       {_npgsqlConnection.ProcessID}");
     }
 
     public override Task<int> GetTransactionCountAsync(CancellationToken cancellationToken) => Task.FromResult(0);

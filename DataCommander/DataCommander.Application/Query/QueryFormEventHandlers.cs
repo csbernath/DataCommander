@@ -653,7 +653,7 @@ Please wait...";
         _tvObjectExplorer.DoDragDrop(text, DragDropEffects.All);
     }
 
-    private void MnuDuplicateConnection_Click(object? sender, EventArgs e)
+    private async void MnuDuplicateConnection_Click(object? sender, EventArgs e)
     {
         var mainForm = DataCommanderApplication.Instance.MainForm!;
         var index = mainForm.MdiChildren.Length;
@@ -684,8 +684,8 @@ Please wait...";
 
         var providerInfo = ProviderInfoRepository.GetProviderInfos().First(i => i.Identifier == _connectionInfo.ProviderIdentifier);
         var connectionStringBuilder = Provider.CreateConnectionStringBuilder();
-        QueryFormStaticMethods.AddConnectionOpenedInfoMessageToQueryForm(queryForm, elapsedTicks, _connectionInfo, providerInfo.Name, connectionStringBuilder,
-            connection);
+        await QueryFormStaticMethods.AddConnectionOpenedInfoMessageToQueryForm(queryForm, elapsedTicks, _connectionInfo, providerInfo.Name,
+            connectionStringBuilder, connection, cancellationToken);
     }
 
     private void SQLiteDatabaseToolStripMenuItem_Click(object? sender, EventArgs e) => SetResultWriterType(ResultWriterType.SqLite);

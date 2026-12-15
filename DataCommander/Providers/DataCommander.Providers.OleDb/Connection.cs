@@ -1,4 +1,5 @@
-﻿using DataCommander.Api.Connection;
+﻿using System;
+using DataCommander.Api.Connection;
 using System.Data.Common;
 using System.Data.OleDb;
 using System.Threading;
@@ -27,7 +28,9 @@ internal sealed class Connection : ConnectionBase
 
     public override string DataSource => _oledbConnection.DataSource;
     public override string ServerVersion => _oledbConnection.ServerVersion;
-    public override string? ConnectionInformation { get; }
+
+    public override Task<string?> GetConnectionInformation(CancellationToken cancellationToken) => Task.FromResult<string?>(null);
+
     public override DbCommand CreateCommand() => _oledbConnection.CreateCommand();
     public override Task<int> GetTransactionCountAsync(CancellationToken cancellationToken) => Task.FromResult(0);
 }

@@ -511,7 +511,7 @@ GCs count: {GC.CollectionCount(0)} gen0, {GC.CollectionCount(1)} gen1, {GC.Colle
         }
     }
 
-    private void Connect()
+    private async Task Connect(CancellationToken cancellationToken)
     {
         try
         {
@@ -549,8 +549,8 @@ GCs count: {GC.CollectionCount(0)} gen0, {GC.CollectionCount(1)} gen1, {GC.Colle
 
                 var connectionStringBuilder = provider.CreateConnectionStringBuilder();
                 var connection = connectionListForm.Connection;
-                QueryFormStaticMethods.AddConnectionOpenedInfoMessageToQueryForm(queryForm, connectionListForm.ElapsedTicks, connectionInfo, providerInfo.Name,
-                    connectionStringBuilder, connection);
+                await QueryFormStaticMethods.AddConnectionOpenedInfoMessageToQueryForm(queryForm, connectionListForm.ElapsedTicks, connectionInfo,
+                    providerInfo.Name, connectionStringBuilder, connection, cancellationToken);
                 queryForm.Show();
 
                 if (WindowState == FormWindowState.Maximized)
@@ -572,7 +572,10 @@ GCs count: {GC.CollectionCount(0)} gen0, {GC.CollectionCount(1)} gen1, {GC.Colle
         }
     }
 
-    private void MnuConnect_Click(object? sender, EventArgs e) => Connect();
+    private async void MnuConnect_Click(object? sender, EventArgs e)
+    {
+        await Connect(CancellationToken.None);
+    }
 
     private void MnuExit_Click(object? sender, EventArgs e) => Close();
 
@@ -786,7 +789,10 @@ GCs count: {GC.CollectionCount(0)} gen0, {GC.CollectionCount(1)} gen1, {GC.Colle
 
     public Font? SelectedFont { get; private set; }
 
-    private void btnConnect_Click(object? sender, EventArgs e) => Connect();
+    private async void btnConnect_Click(object? sender, EventArgs e)
+    {
+        await Connect(CancellationToken.None);
+    }
 
     private void openButton_Click(object? sender, EventArgs e) => Open();
 

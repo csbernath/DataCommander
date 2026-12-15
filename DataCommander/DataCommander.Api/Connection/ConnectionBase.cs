@@ -22,8 +22,8 @@ public abstract class ConnectionBase : IDisposable, IAsyncDisposable
     public string? Database => _connection?.Database;
 
     public abstract string ServerVersion { get; }
-    
-    public abstract string? ConnectionInformation { get; }
+
+    public abstract Task<string?> GetConnectionInformation(CancellationToken cancellationToken);
 
     public ConnectionState? State => Connection?.State;
 
