@@ -249,7 +249,7 @@ internal partial class ConnectionStringBuilderForm : Form
         return connection;
     }
 
-    private void HandleInitialCatalogComboBoxDropDown(object? sender, EventArgs e)
+    private async void HandleInitialCatalogComboBoxDropDown(object? sender, EventArgs e)
     {
         var dataSource = dataSourcesComboBox.Text;
 
@@ -257,9 +257,9 @@ internal partial class ConnectionStringBuilderForm : Form
         {
             try
             {
-                using var connection = CreateConnection().Connection!;
-                connection.Open();
-                var schema = connection.GetSchema("Databases");
+                await using var connection = CreateConnection().Connection!;
+                await connection.OpenAsync(CancellationToken.None);
+                var schema = await connection.GetSchemaAsync("Databases", CancellationToken.None);
                 _initialCatalogs = [];
 
                 foreach (DataRow row in schema.Rows)

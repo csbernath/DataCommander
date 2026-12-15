@@ -773,7 +773,7 @@ internal class DataTableEditor : UserControl
         }
     }
 
-    private void OpenAsExcelFile_Click(object? sender, EventArgs e)
+    private void HandleOpenAsExcelFileClicked(object? sender, EventArgs e)
     {
         var binaryField = (BinaryField)_cellValue;
         var path = Path.Combine(Path.GetTempPath(), Path.GetTempFileName() + ".zip");
@@ -786,7 +786,7 @@ internal class DataTableEditor : UserControl
         Process.Start(processStartInfo);
     }
 
-    private void SaveStreamField_Click(object? sender, EventArgs e)
+    private void HandleSaveStreamFieldClicked(object? sender, EventArgs e)
     {
         var saveFileDialog = new SaveFileDialog
         {
@@ -820,7 +820,7 @@ internal class DataTableEditor : UserControl
         }
     }
 
-    private void CopyStringField_Click(object? sender, EventArgs e)
+    private void HandleCopyStringFieldClicked(object? sender, EventArgs e)
     {
         if (_cellValue is not string s)
         {
@@ -831,7 +831,7 @@ internal class DataTableEditor : UserControl
         Clipboard.SetText(s);
     }
 
-    private void SaveStringField_Click(object? sender, EventArgs e)
+    private void HandleSaveStringFieldClicked(object? sender, EventArgs e)
     {
         var saveFileDialog = new SaveFileDialog
         {
@@ -885,7 +885,7 @@ internal class DataTableEditor : UserControl
         }
     }
 
-    private void RemoveRowFilter_Click(object? sender, EventArgs e) => _dataTable.DefaultView.RowFilter = null;
+    private void HandleRemoveRowFilterClicked(object? sender, EventArgs e) => _dataTable.DefaultView.RowFilter = null;
 
     private void ApplyRowFilter(string? rowFilter)
     {
@@ -902,7 +902,7 @@ internal class DataTableEditor : UserControl
         }
     }
 
-    private void RowFilter_Click(object? sender, EventArgs e)
+    private void HandleRowFilterClicked(object? sender, EventArgs e)
     {
         var menuItem = (ToolStripMenuItem)sender!;
         var rowFilter = menuItem.Text;
@@ -923,7 +923,7 @@ internal class DataTableEditor : UserControl
         }
     }
 
-    private void CopyArrayField_Click(object? sender, EventArgs e)
+    private void HandleCopyArrayFieldClicked(object? sender, EventArgs e)
     {
         var stringBuilder = new StringBuilder();
         var array = (Array)_cellValue;
@@ -1042,7 +1042,7 @@ internal class DataTableEditor : UserControl
         }
     }
 
-    private void HideRows_Click(object? sender, EventArgs e)
+    private void HandleHideRowsClicked(object? sender, EventArgs e)
     {
         DataGridViewRow? currentRow = null;
 
@@ -1080,7 +1080,7 @@ internal class DataTableEditor : UserControl
             ToolStripMenuItem menuItem;
             if (!string.IsNullOrEmpty(rowFilter))
             {
-                menuItem = new ToolStripMenuItem($"Remove rowFilter: {rowFilter}", null, RemoveRowFilter_Click);
+                menuItem = new ToolStripMenuItem($"Remove rowFilter: {rowFilter}", null, HandleRemoveRowFilterClicked);
                 menu.Items.Add(menuItem);
             }
 
@@ -1100,7 +1100,7 @@ internal class DataTableEditor : UserControl
                     break;
 
                 case DataGridViewHitTestType.RowHeader:
-                    menuItem = new ToolStripMenuItem("Hide rows", null, HideRows_Click);
+                    menuItem = new ToolStripMenuItem("Hide rows", null, HandleHideRowsClicked);
                     menu.Items.Add(menuItem);
                     break;
             }
@@ -1191,7 +1191,7 @@ internal class DataTableEditor : UserControl
 
         if (rowFilter != null)
         {
-            menuItem = new ToolStripMenuItem(rowFilter, null, RowFilter_Click);
+            menuItem = new ToolStripMenuItem(rowFilter, null, HandleRowFilterClicked);
             menu.Items.Add(menuItem);
         }
 
@@ -1202,12 +1202,12 @@ internal class DataTableEditor : UserControl
                 case FieldType.BinaryField:
                     menuItem = new ToolStripMenuItem("Save binary field as", null, SaveBinaryField_Click);
                     menu.Items.Add(menuItem);
-                    menuItem = new ToolStripMenuItem("Open as Excel file", null, OpenAsExcelFile_Click);
+                    menuItem = new ToolStripMenuItem("Open as Excel file", null, HandleOpenAsExcelFileClicked);
                     menu.Items.Add(menuItem);
                     break;
 
                 case FieldType.StreamField:
-                    menuItem = new ToolStripMenuItem("Save stream field as", null, SaveStreamField_Click);
+                    menuItem = new ToolStripMenuItem("Save stream field as", null, HandleSaveStreamFieldClicked);
                     menu.Items.Add(menuItem);
                     break;
 
@@ -1216,13 +1216,13 @@ internal class DataTableEditor : UserControl
                     var stringField = (StringField)_cellValue;
                     var value = stringField.Value;
                     var length = value != null ? value.Length : 0;
-                    menuItem = new ToolStripMenuItem("Copy string field", null, CopyStringField_Click);
+                    menuItem = new ToolStripMenuItem("Copy string field", null, HandleCopyStringFieldClicked);
                     menu.Items.Add(menuItem);
 
                     menuItem = new ToolStripMenuItem(
                         $"Save string field (length: {length}) as",
                         null,
-                        SaveStringField_Click);
+                        HandleSaveStringFieldClicked);
 
                     menu.Items.Add(menuItem);
                 }
@@ -1233,20 +1233,20 @@ internal class DataTableEditor : UserControl
                     var value = (string)_cellValue;
                     var length = value.Length;
 
-                    menuItem = new ToolStripMenuItem("Copy string field", null, CopyStringField_Click);
+                    menuItem = new ToolStripMenuItem("Copy string field", null, HandleCopyStringFieldClicked);
                     menu.Items.Add(menuItem);
 
                     menuItem = new ToolStripMenuItem(
                         $"Save string field (length: {length}) as",
                         null,
-                        SaveStringField_Click);
+                        HandleSaveStringFieldClicked);
 
                     menu.Items.Add(menuItem);
                 }
                     break;
 
                 case FieldType.StringArray:
-                    menuItem = new ToolStripMenuItem("Copy string[] field", null, CopyArrayField_Click);
+                    menuItem = new ToolStripMenuItem("Copy string[] field", null, HandleCopyArrayFieldClicked);
                     menu.Items.Add(menuItem);
                     break;
             }
