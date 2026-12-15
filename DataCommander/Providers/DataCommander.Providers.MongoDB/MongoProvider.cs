@@ -73,7 +73,10 @@ public class MongoProvider : IProvider
 
     public DataTable GetParameterTable(IDataParameterCollection parameters) => throw new NotImplementedException();
 
-    public DataTable? GetSchemaTable(IDataReader dataReader) => dataReader.GetSchemaTable();
+    public async Task<DataTable?> GetSchemaTable(DbDataReader dataReader, CancellationToken cancellationToken)
+    {
+        return await dataReader.GetSchemaTableAsync(cancellationToken);
+    }
 
     public List<Statement> GetStatements(string commandText) => [new(0, commandText)];
 

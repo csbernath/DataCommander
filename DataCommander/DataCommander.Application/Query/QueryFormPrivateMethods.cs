@@ -501,7 +501,7 @@ Please wait...";
 
             if (_command != null)
             {
-                IDataReader dataReader = null;
+                DbDataReader? dataReader = null;
 
                 try
                 {
@@ -532,7 +532,7 @@ Please wait...";
 
                     do
                     {
-                        var dataTable = Provider.GetSchemaTable(dataReader);
+                        var dataTable = await Provider.GetSchemaTable(dataReader, cancellationToken);
 
                         if (dataTable != null)
                         {
@@ -564,7 +564,7 @@ Please wait...";
         }
     }
 
-    private void ExecuteQuerySingleRow()
+    private async Task ExecuteQuerySingleRow(CancellationToken cancellationToken)
     {
         try
         {
@@ -577,7 +577,7 @@ Please wait...";
 
                 while (true)
                 {
-                    var schemaTable = Provider.GetSchemaTable(dataReader);
+                    var schemaTable = await Provider.GetSchemaTable(dataReader, cancellationToken);
                     var dataReaderHelper = Provider.CreateDataReaderHelper(dataReader);
                     var rowIndex = 0;
 

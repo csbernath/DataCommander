@@ -342,8 +342,12 @@ order by 1", name.Database);
     DataParameterBase IProvider.GetDataParameter(IDataParameter parameter) => throw new NotImplementedException();
     public string GetExceptionMessage(Exception exception) => exception.ToString();
     DataTable IProvider.GetParameterTable(IDataParameterCollection parameters) => throw new NotImplementedException();
-    
-    DataTable IProvider.GetSchemaTable(IDataReader dataReader) => dataReader.GetSchemaTable()!;
+    public Task<DataTable?> GetSchemaTable(DbDataReader dataReader, CancellationToken cancellationToken) => throw new NotImplementedException();
+
+    async Task<DataTable?> IProvider.GetSchemaTable(DbDataReader dataReader, CancellationToken cancellationToken)
+    {
+        return await dataReader.GetSchemaTableAsync(cancellationToken);
+    }
 
     List<Statement> IProvider.GetStatements(string commandText) =>
     [

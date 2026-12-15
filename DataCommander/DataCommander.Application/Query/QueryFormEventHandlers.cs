@@ -401,7 +401,10 @@ Please wait...";
 
     private async void MnuKeyInfo_Click(object? sender, EventArgs e) => await ExecuteReader(CommandBehavior.KeyInfo, CancellationToken.None);
 
-    private void MnuSingleRow_Click(object? sender, EventArgs e) => ExecuteQuerySingleRow();
+    private async void MnuSingleRow_Click(object? sender, EventArgs e)
+    {
+        await ExecuteQuerySingleRow(CancellationToken.None);
+    }
 
     private void MnuShowShemaTable_Click(object? sender, EventArgs e)
     {
@@ -799,7 +802,10 @@ Please wait...";
         }
     }
 
-    private void bToolStripMenuItem_Click(object? sender, EventArgs e) => ExecuteQuerySingleRow();
+    private async void bToolStripMenuItem_Click(object? sender, EventArgs e)
+    {
+        await ExecuteQuerySingleRow(CancellationToken.None);
+    }
 
     private void textBox_SelectionChanged(object? sender, EventArgs e)
     {

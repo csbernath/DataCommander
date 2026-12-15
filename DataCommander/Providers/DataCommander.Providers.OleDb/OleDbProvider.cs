@@ -246,7 +246,10 @@ internal sealed class OleDbProvider : IProvider
 
     DataTable IProvider.GetParameterTable(IDataParameterCollection parameters) => throw new NotImplementedException();
 
-    DataTable IProvider.GetSchemaTable(IDataReader dataReader) => throw new NotImplementedException();
+    async Task<DataTable?> IProvider.GetSchemaTable(DbDataReader dataReader, CancellationToken cancellationToken)
+    {
+        return await dataReader.GetSchemaTableAsync(cancellationToken);
+    }
 
     Task<GetCompletionResult> IProvider.GetCompletion(ConnectionBase connection, IDbTransaction transaction, string text, int position,
         CancellationToken cancellationToken) => throw new NotImplementedException();

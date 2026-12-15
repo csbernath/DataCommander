@@ -39,7 +39,7 @@ public interface IProvider
     DataParameterBase GetDataParameter(IDataParameter parameter);
 
     DataTable GetParameterTable(IDataParameterCollection parameters);
-    DataTable? GetSchemaTable(IDataReader dataReader);
+    Task<DataTable?> GetSchemaTable(DbDataReader dataReader, CancellationToken cancellationToken);
     List<Statement> GetStatements(string commandText);
     Task<GetTableSchemaResult> GetTableSchema(IDbConnection connection, string? tableName, CancellationToken cancellationToken);
     List<InfoMessage> ToInfoMessages(Exception e);

@@ -474,11 +474,11 @@ internal sealed class SqlServerProvider : IProvider
 
         return dataTable;
     }
-
-    DataTable? IProvider.GetSchemaTable(IDataReader dataReader)
+    
+    async Task<DataTable?> IProvider.GetSchemaTable(DbDataReader dataReader, CancellationToken cancellationToken)
     {
         DataTable? table = null;
-        var schemaTable = dataReader.GetSchemaTable();
+        var schemaTable = await dataReader.GetSchemaTableAsync(cancellationToken);
 
         if (schemaTable != null)
         {

@@ -47,10 +47,10 @@ public sealed class SQLiteProvider : IProvider
 
     DataTable IProvider.GetParameterTable(IDataParameterCollection parameters) => throw new Exception("The method or operation is not implemented.");
 
-    DataTable? IProvider.GetSchemaTable(IDataReader dataReader)
+    async Task<DataTable?> IProvider.GetSchemaTable(DbDataReader dataReader, CancellationToken cancellationToken)
     {
         DataTable? table = null;
-        var schemaTable = dataReader.GetSchemaTable();
+        var schemaTable = await dataReader.GetSchemaTableAsync(cancellationToken);
 
         if (schemaTable != null)
         {

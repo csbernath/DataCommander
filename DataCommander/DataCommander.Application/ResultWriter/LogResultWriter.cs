@@ -102,7 +102,7 @@ internal sealed class LogResultWriter : IResultWriter
         {
             var directory = _fileName != null ? Path.GetDirectoryName(_fileName) : Path.GetTempPath();
             var results = _query.Results.EmptyIfNull().Zip(_results, ToResult).ToArray();
-            var query = new DbRequest(directory, _query.Name, _query.Using, _query.Namespace, _commandText, 0, _parameters, results);
+            var query = new DbRequest(directory!, _query.Name, _query.Using, _query.Namespace, _commandText, 0, _parameters, results);
 
             var queryBuilder = new DbRequestBuilder(query);
             var csharpSourceCode = queryBuilder.Build();
@@ -270,8 +270,7 @@ internal sealed class LogResultWriter : IResultWriter
     {
         var duration = Stopwatch.GetTimestamp() - _writeTableBeginTimestamp;
         var header = $"{StopwatchTimeSpan.ToString(duration, 3)} commands[{_commandCount - 1}]";
-        var message =
-            $"Result[{_tableCount - 1}] has {StringExtensions.SingularOrPlural(_rowCount, "row", "rows")}.";
+        var message = $"Result[{_tableCount - 1}] has {StringExtensions.SingularOrPlural(_rowCount, "row", "rows")}.";
         _addInfoMessage(InfoMessageFactory.Create(InfoMessageSeverity.Verbose, header, message));
     }
 
@@ -293,7 +292,7 @@ internal sealed class LogResultWriter : IResultWriter
         return new DbQueryResult(name, fieldName, sql.Fields);
     }
 
-    private static DbQueryResultField ToField(FoundationDbColumn column) => new(column.ColumnName, column.DataType, column.AllowDbNull == true);
+    private static DbQueryResultField ToField(FoundationDbColumn column) => new(column.ColumnName!, column.DataType!, column.AllowDbNull == true);
 
     private class Result(IReadOnlyCollection<DbQueryResultField> fields)
     {
