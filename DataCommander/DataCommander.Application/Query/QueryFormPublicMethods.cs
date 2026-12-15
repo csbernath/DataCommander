@@ -5,6 +5,7 @@ using System.Drawing;
 using System.IO;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using DataCommander.Api;
 using DataCommander.Api.Connection;
@@ -124,7 +125,7 @@ public sealed partial class QueryForm
         }
     }
 
-    public void ShowDataSet(DataSet? dataSet)
+    public async Task ShowDataSet(DataSet dataSet)
     {
         using var log = LogFactory.Instance.GetCurrentMethodLog();
         if (dataSet != null && dataSet.Tables.Count > 0)
@@ -136,7 +137,7 @@ public sealed partial class QueryForm
                 var tableName = _sqlStatement.FindTableName();
                 text = tableName;
                 dataSet.Tables[0].TableName = tableName;
-                getTableSchemaResult = Provider.GetTableSchema(Connection!.Connection!, tableName);
+                getTableSchemaResult = await Provider.GetTableSchema(Connection!.Connection!, tableName, CancellationToken.None);
             }
             else
             {

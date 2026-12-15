@@ -128,8 +128,8 @@ where
             new MenuItem("SELECT to clipboard", SelectScript_Click, []),
             new MenuItem("INSERT to clipboard", HandleInsertScriptClicked, []),
             new MenuItem("UPDATE to clipboard", HandleUpdateScriptClicked, []),
-            new MenuItem("C# ORM to clipboard", CsharpOrm_Click, []),
-            new MenuItem("C# DTO with properties to clipboard", DataTransferObjectWithProperties_Click, [])
+            new MenuItem("C# ORM to clipboard", HandleCsharpOrmClicked, []),
+            new MenuItem("C# DTO with properties to clipboard", HandleDataTransferObjectWithPropertiesClicked, [])
         };
         var scriptTableAs = new MenuItem("Script Table as", null, dropdownItems);
         var schema = new MenuItem("Schema", Schema_Click, []);
@@ -541,7 +541,7 @@ order by c.column_id";
         {
             await connection.OpenAsync(cancellationToken);
             var tableName = $"{DatabaseNode.Name}.{owner}.{name}";
-            getTableSchemaResult = TableSchema.GetTableSchema(connection, tableName);
+            getTableSchemaResult = await TableSchema.GetTableSchema(connection, tableName, cancellationToken);
         }
 
         var textBuilder = new TextBuilder();
@@ -595,7 +595,7 @@ order by c.column_id";
         queryForm.SetStatusbarPanelText("Copying script to clipboard finished.");
     }
 
-    private void CsharpOrm_Click(object? sender, EventArgs e)
+    private async void HandleCsharpOrmClicked(object? sender, EventArgs e)
     {
         GetTableSchemaResult getTableSchemaResult;
         using (var connection = DatabaseNode.Databases.Server.CreateConnection())
@@ -607,7 +607,7 @@ order by c.column_id";
                 : DatabaseNode.Name;
 
             var tableName = $"{databaseName}.{owner}.{name}";
-            getTableSchemaResult = TableSchema.GetTableSchema(connection, tableName);
+            getTableSchemaResult = await TableSchema.GetTableSchema(connection, tableName, CancellationToken.None);
         }
 
         var dataTransferObjectFields = getTableSchemaResult.Columns
@@ -680,7 +680,7 @@ order by c.column_id";
         queryForm.SetStatusbarPanelText("Copying script to clipboard finished.");
     }
 
-    private void DataTransferObjectWithProperties_Click(object? sender, EventArgs e)
+    private async void HandleDataTransferObjectWithPropertiesClicked(object? sender, EventArgs e)
     {
         GetTableSchemaResult getTableSchemaResult;
         using (var connection = DatabaseNode.Databases.Server.CreateConnection())
@@ -692,7 +692,7 @@ order by c.column_id";
                 : DatabaseNode.Name;
 
             var tableName = $"{databaseName}.{owner}.{name}";
-            getTableSchemaResult = TableSchema.GetTableSchema(connection, tableName);
+            getTableSchemaResult = await TableSchema.GetTableSchema(connection, tableName, CancellationToken.None);
         }
 
         var dataTransferObjectFields = getTableSchemaResult.Columns

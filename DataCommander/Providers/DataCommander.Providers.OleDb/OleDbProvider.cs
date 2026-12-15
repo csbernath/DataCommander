@@ -227,7 +227,9 @@ internal sealed class OleDbProvider : IProvider
 
     public IObjectExplorer? CreateObjectExplorer() => new ObjectExplorer(this);
 
-    GetTableSchemaResult IProvider.GetTableSchema(IDbConnection connection, string? tableName) => throw new NotImplementedException();
+    Task<GetTableSchemaResult> IProvider.GetTableSchema(IDbConnection connection, string? tableName, CancellationToken cancellationToken) =>
+        throw new NotImplementedException();
+    
     List<InfoMessage> IProvider.ToInfoMessages(Exception e) => throw new NotImplementedException();
 
     public Task<string?> GetConnectionName(string? connectionName, string? userId, IDbConnection connection, CancellationToken cancellationToken) =>

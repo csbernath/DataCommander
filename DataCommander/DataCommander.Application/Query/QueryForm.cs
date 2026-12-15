@@ -1723,7 +1723,7 @@ Please wait...";
         resultWriter.End();
     }
 
-    private void ShowDataTableDataGrid(DataTable dataTable)
+    private async Task ShowDataTableDataGrid(DataTable dataTable)
     {
         var commandBuilder = Provider.DbProviderFactory.CreateCommandBuilder()!;
         var dataTableEditor = new DataTableEditor(this, commandBuilder, _colorTheme)
@@ -1735,7 +1735,7 @@ Please wait...";
         {
             var tableName = _sqlStatement.FindTableName();
             dataTableEditor.TableName = tableName;
-            var getTableSchemaResult = Provider.GetTableSchema(Connection!.Connection!, tableName);
+            var getTableSchemaResult = await Provider.GetTableSchema(Connection!.Connection!, tableName, CancellationToken.None);
             dataTableEditor.TableSchema = getTableSchemaResult;
         }
 

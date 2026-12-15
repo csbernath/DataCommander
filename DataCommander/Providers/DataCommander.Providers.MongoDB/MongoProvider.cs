@@ -77,7 +77,8 @@ public class MongoProvider : IProvider
 
     public List<Statement> GetStatements(string commandText) => [new(0, commandText)];
 
-    public GetTableSchemaResult GetTableSchema(IDbConnection connection, string? tableName) => throw new NotImplementedException();
+    public Task<GetTableSchemaResult> GetTableSchema(IDbConnection connection, string? tableName, CancellationToken cancellationToken) =>
+        throw new NotImplementedException();
 
     public List<InfoMessage> ToInfoMessages(Exception e)
     {

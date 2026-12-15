@@ -606,7 +606,10 @@ internal sealed class SqlServerProvider : IProvider
         return statements;
     }
 
-    GetTableSchemaResult IProvider.GetTableSchema(IDbConnection connection, string? tableName) => TableSchema.GetTableSchema(connection, tableName);
+    async Task<GetTableSchemaResult> IProvider.GetTableSchema(IDbConnection connection, string? tableName, CancellationToken cancellationToken)
+    {
+        return await TableSchema.GetTableSchema(connection, tableName, CancellationToken.None);
+    }
 
     List<InfoMessage> IProvider.ToInfoMessages(Exception exception)
     {

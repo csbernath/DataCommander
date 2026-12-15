@@ -1,5 +1,7 @@
 ﻿using System.Data;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using DataCommander.Api;
 using Microsoft.Data.SqlClient;
 using Foundation.Data;
@@ -9,7 +11,7 @@ namespace DataCommander.Providers.SqlServer;
 
 internal static class TableSchema
 {
-    public static GetTableSchemaResult GetTableSchema(IDbConnection connection, string? tableName)
+    public static async Task<GetTableSchemaResult> GetTableSchema(IDbConnection connection, string? tableName, CancellationToken token)
     {
         var sqlCommandBuilder = new SqlCommandBuilder();
 
