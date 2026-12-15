@@ -64,7 +64,7 @@ internal sealed class ServerNode(
         return new ContextMenu(menuItems);
     }
 
-    private void Properties_OnClick(object? sender, EventArgs e)
+    private async void Properties_OnClick(object? sender, EventArgs e)
     {
 //         var commandText = @"create table #SVer(ID int,  Name  sysname, Internal_Value int, Value nvarchar(512))
 // insert #SVer exec master.dbo.xp_msver
@@ -175,9 +175,9 @@ end";
         dataTable.Columns.Add("Name");
         dataTable.Columns.Add("Value");
 
-        Db.ExecuteReader(CreateConnection, new ExecuteReaderRequest(commandText), dataReader =>
+        await Db.ExecuteReaderAsync(CreateConnection, new ExecuteReaderRequest(commandText), async (dataReader, cancellationToken) =>
         {
-            while (dataReader.Read())
+            while (await dataReader.ReadAsync(cancellationToken))
             {
                 for (var index = 0; index < dataReader.FieldCount; ++index)
                 {
@@ -187,10 +187,10 @@ end";
                 }
             }
 
-            var nextResult = dataReader.NextResult();
+            var nextResult = await dataReader.NextResultAsync(cancellationToken);
             if (nextResult)
             {
-                while (dataReader.Read())
+                while (await dataReader.ReadAsync(cancellationToken))
                 {
                     var maxServerMemoryMB = (int)dataReader[0];
                     var maxServerMemoryB = maxServerMemoryMB * PowersOf1024.Power2;
@@ -199,10 +199,10 @@ end";
                 }
             }
 
-            nextResult = dataReader.NextResult();
+            nextResult = await dataReader.NextResultAsync(cancellationToken);
             if (nextResult)
             {
-                while (dataReader.Read())
+                while (await dataReader.ReadAsync(cancellationToken))
                 {
                     var total_physical_memory_kb = dataReader.GetInt64(0);
                     var available_physical_memory_kb = dataReader.GetInt64(1);
@@ -214,7 +214,7 @@ end";
                     dataTable.Rows.Add("Available physical memory", MeasurementUnit.ToBinaryMetricString(available_physical_memory_b, 2, UnitSymbol.Byte));
                 }
             }
-        });
+        }, CancellationToken.None);
 
         var dataSet = new DataSet();
         dataSet.Tables.Add(dataTable);
