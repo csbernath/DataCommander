@@ -126,8 +126,8 @@ where
         {
             new MenuItem("CREATE to clipboard", CreateTableScriptToClipboard, []),
             new MenuItem("SELECT to clipboard", SelectScript_Click, []),
-            new MenuItem("INSERT to clipboard", InsertScript_Click, []),
-            new MenuItem("UPDATE to clipboard", UpdateScript_Click, []),
+            new MenuItem("INSERT to clipboard", HandleInsertScriptClicked, []),
+            new MenuItem("UPDATE to clipboard", HandleUpdateScriptClicked, []),
             new MenuItem("C# ORM to clipboard", CsharpOrm_Click, []),
             new MenuItem("C# DTO with properties to clipboard", DataTransferObjectWithProperties_Click, [])
         };
@@ -415,7 +415,7 @@ exec sp_MStablechecks N'{1}.[{2}]'", DatabaseNode.Name, owner, name);
         return new Column(columnName, typeName, maxLength, precision, scale, isNullable);
     }
 
-    private void InsertScript_Click(object? sender, EventArgs e)
+    private async void HandleInsertScriptClicked(object? sender, EventArgs e)
     {
         var commandText = $@"select
     c.name,
@@ -436,11 +436,12 @@ where
 	and o.name = '{name}'
 order by c.column_id";
         Logger.Write(LogLevel.Trace, commandText);
-        var columns = Db.ExecuteReader(
+        var columns = await Db.ExecuteReaderAsync(
             DatabaseNode.Databases.Server.CreateConnection,
             new ExecuteReaderRequest(commandText),
             128,
-            ReadColumn);
+            ReadColumn,
+            CancellationToken.None);
 
         var stringBuilder = new StringBuilder();
         var first = true;
@@ -533,12 +534,12 @@ order by c.column_id";
         queryForm.SetStatusbarPanelText("Copying script to clipboard finished.");
     }
 
-    private string CreateUpdateScript()
+    private async Task<string> CreateUpdateScript(CancellationToken cancellationToken)
     {
         GetTableSchemaResult getTableSchemaResult;
-        using (var connection = DatabaseNode.Databases.Server.CreateConnection())
+        await using (var connection = DatabaseNode.Databases.Server.CreateConnection())
         {
-            connection.Open();
+            await connection.OpenAsync(cancellationToken);
             var tableName = $"{DatabaseNode.Name}.{owner}.{name}";
             getTableSchemaResult = TableSchema.GetTableSchema(connection, tableName);
         }
@@ -584,9 +585,9 @@ order by c.column_id";
         return script;
     }
 
-    private void UpdateScript_Click(object? sender, EventArgs e)
+    private async void HandleUpdateScriptClicked(object? sender, EventArgs e)
     {
-        var script = CreateUpdateScript();
+        var script = await CreateUpdateScript(CancellationToken.None);
 
         var queryForm = (IQueryForm)sender!;
         queryForm.SetClipboardText(script);
