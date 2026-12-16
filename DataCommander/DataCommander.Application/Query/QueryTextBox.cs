@@ -298,8 +298,7 @@ public sealed class QueryTextBox : UserControl
         try
         {
             var maxTicks = Stopwatch.Frequency * 5; // max. 5 seconds
-            var stopwatch = new Stopwatch();
-            stopwatch.Start();
+            var stopwatch = Stopwatch.StartNew();
 
             var orgSelectionStart = Math.Max(RichTextBox.SelectionStart, 0);
             var orgSelectionLength = Math.Max(RichTextBox.SelectionLength, 0);
@@ -341,6 +340,7 @@ public sealed class QueryTextBox : UserControl
                     break;
                 
                 Color? color = null;
+                var quoted = false;
 
                 switch (token.Type)
                 {
@@ -349,6 +349,11 @@ public sealed class QueryTextBox : UserControl
                             ? _colorTheme.ForeColor
                             : Color.Black;
                         var keyWord = token.Value;
+
+                        quoted = keyWord.StartsWith('[') && keyWord.EndsWith(']'); 
+                        if (quoted)
+                            keyWord = keyWord.Substring(1, keyWord.Length - 2);
+                        
                         foreach (var keyWordList in _keyWordLists)
                         {
                             if (keyWordList.KeyWords.Contains(keyWord))
@@ -367,8 +372,15 @@ public sealed class QueryTextBox : UserControl
 
                 if (color != null)
                 {
-                    SetColor(startIndex + token.StartPosition, token.EndPosition - token.StartPosition + 1,
-                        color.Value);
+                    var startPosition = token.StartPosition;
+                    var length = token.EndPosition - token.StartPosition + 1;
+                    if (quoted)
+                    {
+                        startPosition = startPosition + 1;
+                        length = length - 2;
+                    }
+
+                    SetColor(startIndex + startPosition, length, color.Value);
                 }
             }
 
@@ -480,7 +492,7 @@ public sealed class QueryTextBox : UserControl
             c == '.' || c == ',' || c == ';' ||
             c == '=' ||
             c == '(' || c == ')' ||
-            c == '[' || c == ']' ||
+            //c == '[' || c == ']' ||
             c == '\t' ||
             c == '\r' || c == '\n' ||
             c == '+' || c == '-' || c == '*' || c == '/' ||
