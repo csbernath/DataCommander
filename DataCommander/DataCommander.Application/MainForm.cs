@@ -64,6 +64,7 @@ public class MainForm : Form
     private ToolStrip? _queryFormToolStrip;
     private readonly System.Windows.Forms.Timer _timer;
     private ColorTheme? _colorTheme;
+    private long _totalMemory;
 
     private void SetColorTheme(SystemColorMode colorMode)
     {
@@ -164,13 +165,19 @@ public class MainForm : Form
     public void UpdateTotalMemory()
     {
         var totalMemory = GC.GetTotalMemory(false);
-        var text = BytesToText(totalMemory);
-        _managedMemoryToolStripStatusLabel.Text = text;
-        _managedMemoryToolStripStatusLabel.ForeColor = totalMemory <= 256 * 1000 * 1000
-            ? SystemColors.ControlText
-            : _colorTheme!.ProviderKeyWordColor;
-        _managedMemoryToolStripStatusLabel.ToolTipText = $@"Managed memory: {text} ({totalMemory:N0} bytes)
+        var differenceBytes = Math.Abs(totalMemory - _totalMemory);
+        var differenceRatio = (double)differenceBytes / _totalMemory;
+        if (differenceBytes >= PowersOf1024.Power2 || differenceRatio > 0.1)
+        {
+            _totalMemory = totalMemory;
+            var text = BytesToText(totalMemory);
+            _managedMemoryToolStripStatusLabel.Text = text;
+            _managedMemoryToolStripStatusLabel.ForeColor = totalMemory <= 256 * 1000 * 1000
+                ? SystemColors.ControlText
+                : _colorTheme!.ProviderKeyWordColor;
+            _managedMemoryToolStripStatusLabel.ToolTipText = $@"Managed memory: {text} ({totalMemory:N0} bytes)
 GCs count: {GC.CollectionCount(0)} gen0, {GC.CollectionCount(1)} gen1, {GC.CollectionCount(2)} gen2";
+        }
     }
 
     private static string BytesToText(long bytes) => MeasurementUnit.ToBinaryMetricString(bytes, 2, UnitSymbol.Byte);

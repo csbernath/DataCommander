@@ -1292,7 +1292,10 @@ internal class DataTableEditor : UserControl
             menu.Items.Add(menuItem);
         }
 
-        any = _dataGrid.Rows.Cast<DataGridViewRow>().Any(r => !r.Visible);
+        any = _dataGrid.Rows.Cast<DataGridViewRow>()
+            .Take(1000)
+            .Any(r => !r.Visible);
+        
         if (any)
         {
             menuItem = new ToolStripMenuItem("Unhide all rows", null, HandleUnhideAllRowsClicked);
