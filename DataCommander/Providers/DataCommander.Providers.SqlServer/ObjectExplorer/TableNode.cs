@@ -314,7 +314,7 @@ exec sp_MStablechecks N'{1}.[{2}]'", DatabaseNode.Name, owner, name);
         var text = cancelableOperationForm.Execute(new Task<string>(GetCreateTableScript));
         var elapsedTicks = stopwatch.ElapsedTicks;
         queryForm.SetClipboardText(text);
-        queryForm.SetStatusbarPanelText($"Copying CREATE TABLE script to clipboard finished in {StopwatchTimeSpan.ToString(elapsedTicks, 3)} seconds.");
+        queryForm.SetStatusbarPanelText($"Copying CREATE TABLE script to clipboard finished in {StopwatchTimeSpanFormat.Format(elapsedTicks, 3)} seconds.");
     }
 
     private string GetCreateTableScript()

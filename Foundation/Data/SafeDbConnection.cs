@@ -131,7 +131,7 @@ public class SafeDbConnection : IDbConnection
                     LogLevel.Error,
                     "command.CommandText: {0}\r\nExecution time: {1}, command.CommandTimeout: {2}, connection.State: {3}\r\n{4}",
                     command.CommandText,
-                    StopwatchTimeSpan.ToString(ticks, 3),
+                    StopwatchTimeSpanFormat.Format(ticks, 3),
                     command.CommandTimeout,
                     state,
                     e.ToLogString());

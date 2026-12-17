@@ -102,7 +102,7 @@ internal sealed class Connection : ConnectionBase
         ArgumentNullException.ThrowIfNull(_sqlConnection);
         await _sqlConnection.OpenAsync(cancellationToken);
         var elapsed = Stopwatch.GetTimestamp() - start;
-        Logger.LogTrace(CallerInformation.Create(), $"Elapsed time: {StopwatchTimeSpan.ToString(elapsed, 3)}");
+        Logger.LogTrace(CallerInformation.Create(), $"Elapsed time: {StopwatchTimeSpanFormat.Format(elapsed, 3)}");
     }
 
     private long _createCommandTimestamp;
@@ -126,7 +126,7 @@ internal sealed class Connection : ConnectionBase
                 var estimated = (long)Math.Round(100.0 / percent * elapsed);
                 var estimatedRemaining = remainingPercent * elapsed / percent;
                 var infoMessage = new InfoMessage(localTime, InfoMessageSeverity.Verbose, null,
-                    $"Estimated time: {StopwatchTimeSpan.ToString(estimated, 0)} remaining time: {StopwatchTimeSpan.ToString(estimatedRemaining, 0)}, finishes at: {LocalTime.Default.Now.AddSeconds(estimatedRemaining * StopwatchConstants.SecondsPerTick)}");
+                    $"Estimated time: {StopwatchTimeSpanFormat.Format(estimated, 0)} remaining time: {StopwatchTimeSpanFormat.Format(estimatedRemaining, 0)}, finishes at: {LocalTime.Default.Now.AddSeconds(estimatedRemaining * StopwatchConstants.SecondsPerTick)}");
                 infoMessages.Add(infoMessage);
             }
         }

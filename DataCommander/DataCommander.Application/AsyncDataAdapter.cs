@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using DataCommander.Api;
 using DataCommander.Api.QueryConfiguration;
 using Foundation.Assertions;
+using Foundation.Core;
 using Foundation.Data;
 using Foundation.Log;
 
@@ -219,6 +220,9 @@ internal sealed class AsyncDataAdapter(
                     await ReadTable(dataReader, schemaTable, tableIndex, cancellationToken);
                 }
 
+                if (cancellationToken.IsCancellationRequested)
+                    break;
+                
                 if (_rowCount >= maxRecords || !await dataReader.NextResultAsync(cancellationToken))
                     break;
 
@@ -229,7 +233,10 @@ internal sealed class AsyncDataAdapter(
         {
             if (dataReader != null)
             {
+                var start = Stopwatch.GetTimestamp();
                 await dataReader.CloseAsync();
+                var elapsed = Stopwatch.GetTimestamp() - start;
+                Logger.LogTrace($"await dataReader.CloseAsync();, {StopwatchTimeSpanFormat.Format(elapsed, 6)}");
                 var recordsAffected = dataReader.RecordsAffected;
                 resultWriter.AfterCloseReader(recordsAffected);
             }

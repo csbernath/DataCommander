@@ -60,12 +60,12 @@ public struct StopwatchTimeSpan(long ticks)
 
             stringBuilder.Append(days);
             stringBuilder.Append('.');
-        }
+        }        
 
-        var hours = totalSeconds / 3600;
-        var seconds = (int)(totalSeconds - (hours * 3600));
-        var minutes = seconds / 60;
-        seconds -= minutes * 60;
+        var hours = totalSeconds / TimeSpan.SecondsPerHour;
+        var seconds = (int)(totalSeconds - (hours * TimeSpan.SecondsPerHour));
+        var minutes = seconds / (int)TimeSpan.MinutesPerHour;
+        seconds -= minutes * (int)TimeSpan.MinutesPerHour;
 
         if (stringBuilder.Length > 0 || hours > 0)
         {

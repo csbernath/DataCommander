@@ -43,10 +43,10 @@ internal sealed class DbConnectionLogger
     {
         var duration = e.Timestamp - _beforeOpen!.Timestamp;
         if (e.Exception != null)
-            Logger.Write(LogLevel.Error, "Opening connection finished in {0} seconds. Exception:\r\n{1}", StopwatchTimeSpan.ToString(duration, 3),
+            Logger.Write(LogLevel.Error, "Opening connection finished in {0} seconds. Exception:\r\n{1}", StopwatchTimeSpanFormat.Format(duration, 3),
                 e.Exception.ToLogString());
         else
-            Logger.LogTrace("Opening connection finished in {0} seconds.", StopwatchTimeSpan.ToString(duration, 3));
+            Logger.LogTrace("Opening connection finished in {0} seconds.", StopwatchTimeSpanFormat.Format(duration, 3));
 
         _beforeOpen = null;
     }
@@ -54,7 +54,7 @@ internal sealed class DbConnectionLogger
     private void ConnectionBeforeExecuteReader(object? sender, BeforeExecuteCommandEventArgs e) => _beforeExecuteReader = e;
 
     private static string ToString(LoggedDbCommandInfo command, long duration) =>
-        $"Executing command started in {StopwatchTimeSpan.ToString(duration, 3)} seconds.\r\ncommandId: {command.CommandId},connectionState: {command.ConnectionState},database: {command.Database},executionType: {command.ExecutionType},commandType: {command.CommandType},commandTimeout: {command.CommandTimeout}\r\ncommandText: {command.CommandText}\r\nparameters:\r\n{command.Parameters}";
+        $"Executing command started in {StopwatchTimeSpanFormat.Format(duration, 3)} seconds.\r\ncommandId: {command.CommandId},connectionState: {command.ConnectionState},database: {command.Database},executionType: {command.ExecutionType},commandType: {command.CommandType},commandTimeout: {command.CommandTimeout}\r\ncommandText: {command.CommandText}\r\nparameters:\r\n{command.Parameters}";
 
     private void ConnectionAfterExecuteReader(object? sender, AfterExecuteCommandEventArgs e)
     {
@@ -71,6 +71,6 @@ internal sealed class DbConnectionLogger
     private void ConnectionAfterRead(object? sender, AfterReadEventArgs e)
     {
         var duration = e.Timestamp - _beforeExecuteReader!.Timestamp;
-        Logger.LogTrace("{0} row(s) read in {1} seconds.", e.RowCount, StopwatchTimeSpan.ToString(duration, 3));
+        Logger.LogTrace("{0} row(s) read in {1} seconds.", e.RowCount, StopwatchTimeSpanFormat.Format(duration, 3));
     }
 }

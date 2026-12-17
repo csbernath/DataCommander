@@ -214,7 +214,7 @@ internal static class QueryFormStaticMethods
         IDbConnectionStringBuilder connectionStringBuilder, ConnectionBase connection, CancellationToken cancellationToken)
     {
         var stringBuilder = new StringBuilder();
-        stringBuilder.Append($@"Connection opened in {StopwatchTimeSpan.ToString(elapsedTicks, 3)} seconds.
+        stringBuilder.Append($@"Connection opened in {StopwatchTimeSpanFormat.Format(elapsedTicks, 3)} seconds.
 Connection name:     {connectionInfo.ConnectionName}
 Provider name:       {providerName}
 Data source:         {connection.DataSource}

@@ -1191,7 +1191,7 @@ Please wait...";
         }
 
         var items = ResultWriter.StringExtensions.SingularOrPlural(childCount, "item", "items");
-        SetStatusbarPanelText($"{items} added to Object Explorer in {StopwatchTimeSpan.ToString(ticks, 3)}.");
+        SetStatusbarPanelText($"{items} added to Object Explorer in {StopwatchTimeSpanFormat.Format(ticks, 3)}.");
     }
 
     private void AddInfoMessages(IReadOnlyCollection<InfoMessage> infoMessages)

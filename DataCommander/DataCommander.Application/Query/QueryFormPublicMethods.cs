@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data;
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.IO;
@@ -11,8 +12,10 @@ using DataCommander.Api;
 using DataCommander.Api.Connection;
 using DataCommander.Api.Query;
 using DataCommander.Application.ResultWriter;
+using Foundation.Core;
 using Foundation.Diagnostics;
 using Foundation.Log;
+using StringExtensions = DataCommander.Application.ResultWriter.StringExtensions;
 
 namespace DataCommander.Application.Query;
 
@@ -127,6 +130,7 @@ public sealed partial class QueryForm
 
     public async Task ShowDataSet(DataSet dataSet)
     {
+        var startTimestamp = Stopwatch.GetTimestamp();
         using var log = LogFactory.Instance.GetCurrentMethodLog();
         if (dataSet != null && dataSet.Tables.Count > 0)
         {
@@ -184,6 +188,10 @@ public sealed partial class QueryForm
                 resultSetTabPage.Controls.Add(control);
             }
         }
+        
+        var elapsed = Stopwatch.GetTimestamp() - startTimestamp;
+        AddInfoMessage(InfoMessageFactory.Create(InfoMessageSeverity.Information, null,
+            $"ShowDataSet finished in {StopwatchTimeSpanFormat.Format(elapsed, 3)}."));
     }
 
     public void ShowMessage(Exception exception)

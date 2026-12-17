@@ -112,7 +112,7 @@ public sealed partial class CancelableOperationForm : Form, ICancelableOperation
     private string GetElapsedText()
     {
         var elapsed = Stopwatch.GetTimestamp() - _startTimestamp;
-        var text = StopwatchTimeSpan.ToString(elapsed, 0);
+        var text = StopwatchTimeSpanFormat.Format(elapsed, 0);
         return text;
     }
 

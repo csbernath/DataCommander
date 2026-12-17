@@ -131,7 +131,7 @@ public class WorkerThread
             1 => "continue",
             _ => "unknown",
         };
-        Logger.LogTrace($"WorkerThread({Thread.Name},{Thread.ManagedThreadId}) accepted {request} request in {StopwatchTimeSpan.ToString(ticks, 6)} seconds.");
+        Logger.LogTrace($"WorkerThread({Thread.Name},{Thread.ManagedThreadId}) accepted {request} request in {StopwatchTimeSpanFormat.Format(ticks, 6)} seconds.");
     }
 
     public void Join() => Thread.Join();

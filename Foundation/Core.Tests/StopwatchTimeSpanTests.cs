@@ -10,7 +10,7 @@ public class StopwatchTimeSpanTests
     {
         long ticks = Stopwatch.Frequency * 3;
         int scale = 0;
-        var s = StopwatchTimeSpan.ToString(ticks, scale);
+        var s = StopwatchTimeSpanFormat.Format(ticks, scale);
         Assert.Equal("00:03", s);
     }
     
@@ -19,7 +19,7 @@ public class StopwatchTimeSpanTests
     {
         long ticks = Stopwatch.Frequency * 3 - 1;
         int scale = 0;
-        var s = StopwatchTimeSpan.ToString(ticks, 9);
+        var s = StopwatchTimeSpanFormat.Format(ticks, 9);
         Assert.Equal("00:02.999999900", s);
     }
     
@@ -28,7 +28,7 @@ public class StopwatchTimeSpanTests
     {
         long ticks = Stopwatch.Frequency * 3 + 1;
         int scale = 0;
-        var s = StopwatchTimeSpan.ToString(ticks, 9);
+        var s = StopwatchTimeSpanFormat.Format(ticks, 9);
         Assert.Equal("00:03.000000100", s);
     }
     
@@ -37,7 +37,7 @@ public class StopwatchTimeSpanTests
     {
         long ticks = Stopwatch.Frequency * 3 + 2;
         int scale = 0;
-        var s = StopwatchTimeSpan.ToString(ticks, 9);
+        var s = StopwatchTimeSpanFormat.Format(ticks, 9);
         Assert.Equal("00:03.000000200", s);
     }
     
@@ -46,7 +46,7 @@ public class StopwatchTimeSpanTests
     {
         long ticks = (long)(Stopwatch.Frequency * 3.5);
         int scale = 0;
-        var s = StopwatchTimeSpan.ToString(ticks, 9);
+        var s = StopwatchTimeSpanFormat.Format(ticks, 9);
         Assert.Equal("00:03.500000000", s);
     }    
 }

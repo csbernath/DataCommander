@@ -57,7 +57,7 @@ Please wait...";
         {
             queryForm.SetClipboardText(text);
             queryForm.SetStatusbarPanelText(
-                $"Copying stored procedure script to clipboard finished in {StopwatchTimeSpan.ToString(stopwatch.ElapsedTicks, 3)} seconds.");
+                $"Copying stored procedure script to clipboard finished in {StopwatchTimeSpanFormat.Format(stopwatch.ElapsedTicks, 3)} seconds.");
         }
     }
 

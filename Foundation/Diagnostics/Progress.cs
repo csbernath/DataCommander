@@ -38,10 +38,10 @@ public class Progress
 
         var elapsedTimeAmount = timestamp - _startTimestamp;
         var estimatedTimeAmount = (long)(elapsedTimeAmount / newRatio);
-        var estimatedTimeAmountString = StopwatchTimeSpan.ToString(estimatedTimeAmount, 3);
+        var estimatedTimeAmountString = StopwatchTimeSpanFormat.Format(estimatedTimeAmount, 3);
 
         Debug.WriteLine(
-            $"newTaskCount: {newTaskCount}, newPercentDouble: {newPercentDouble}, elapsed:  {StopwatchTimeSpan.ToString(elapsedTimeAmount, 3)} estimatedTimeAmount: {estimatedTimeAmountString}");
+            $"newTaskCount: {newTaskCount}, newPercentDouble: {newPercentDouble}, elapsed:  {StopwatchTimeSpanFormat.Format(elapsedTimeAmount, 3)} estimatedTimeAmount: {estimatedTimeAmountString}");
 
         var newPercent = (int)newPercentDouble;
         var changed = _currentPercent < newPercent;

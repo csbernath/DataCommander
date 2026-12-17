@@ -630,7 +630,7 @@ internal class DataTableEditor : UserControl
                     }
 
                     stopwatch.Stop();
-                    _queryForm.SetStatusbarPanelText($"Table saved successfully in {StopwatchTimeSpan.ToString(stopwatch.ElapsedTicks, 3)} seconds.");
+                    _queryForm.SetStatusbarPanelText($"Table saved successfully in {StopwatchTimeSpanFormat.Format(stopwatch.ElapsedTicks, 3)} seconds.");
                 }
                 catch (Exception ex)
                 {

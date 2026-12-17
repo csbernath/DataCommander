@@ -227,7 +227,7 @@ public sealed partial class QueryForm
     private void WriteRowCount(long rowCount, int scale)
     {
         var ticks = _stopwatch.ElapsedTicks;
-        _sbPanelTimer.Text = StopwatchTimeSpan.ToString(ticks, scale);
+        _sbPanelTimer.Text = StopwatchTimeSpanFormat.Format(ticks, scale);
         var text = $"{rowCount:N0} rows";
         if (rowCount > 0)
         {
@@ -486,7 +486,7 @@ Please wait...";
         var elapsed = Stopwatch.GetTimestamp() - startTimestamp;
         var from = response.FromCache ? "cache" : "data source";
         var count = response.Items != null ? response.Items.Count : 0;
-        SetStatusbarPanelText($"GetCompletion returned {count} items from {from} in {StopwatchTimeSpan.ToString(elapsed, 3)} seconds.");
+        SetStatusbarPanelText($"GetCompletion returned {count} items from {from} in {StopwatchTimeSpanFormat.Format(elapsed, 3)} seconds.");
         return response;
     }
 

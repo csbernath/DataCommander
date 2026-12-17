@@ -22,7 +22,7 @@ public sealed class GarbageMonitor(string garbageMonitorName)
             i => i.MonitoredObject.Time.ToString("HH:mm:ss.fff", CultureInfo.InvariantCulture)),
         StringTableColumnInfo.CreateRight<MonitoredObjectState>("DisposeTime",
             i => i.MonitoredObject.DisposeTime?.ToString("HH:mm:ss.fff", CultureInfo.InvariantCulture)),
-        StringTableColumnInfo.CreateRight<MonitoredObjectState>("Age", i => StopwatchTimeSpan.ToString(i.GetAge(), 3)),
+        StringTableColumnInfo.CreateRight<MonitoredObjectState>("Age", i => StopwatchTimeSpanFormat.Format(i.GetAge(), 3)),
         StringTableColumnInfo.CreateLeft<MonitoredObjectState, bool>("IsAlive", i => i.MonitoredObject.WeakReference.IsAlive),
         StringTableColumnInfo.CreateRight<MonitoredObjectState, int?>("Generation", i => i.GetGeneration())
     ];

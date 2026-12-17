@@ -151,7 +151,7 @@ public sealed class SqlLog
                 Logger.LogTrace(
                     "SqlLog.Flush() called. Count: {0}, Elapsed: {1}, Speed: {2} item/sec\r\n{3}",
                     array.Length,
-                    StopwatchTimeSpan.ToString(ticks, 3),
+                    StopwatchTimeSpanFormat.Format(ticks, 3),
                     speed,
                     cmdText);
             }

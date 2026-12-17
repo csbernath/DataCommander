@@ -469,7 +469,7 @@ public sealed class ConfigurationReader
         }
 
         var ticks = Stopwatch.GetTimestamp() - startTick;
-        message = $"{configFilename} loaded successfully in {StopwatchTimeSpan.ToString(ticks, 3)}.";
+        message = $"{configFilename} loaded successfully in {StopwatchTimeSpanFormat.Format(ticks, 3)}.";
         LogLevel logLevel;
         var source = _errors.Where(e => e.Type == ErrorType.Error);
 
