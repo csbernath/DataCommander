@@ -85,7 +85,7 @@ TempPath:               {Path.GetTempPath()}");
         var frequency = Stopwatch.Frequency;
         var frequencyString = MeasurementUnit.ToDecimalMetricString(frequency, 2, "Hz");
         return
-            $"{frequency} ({frequencyString}, 1 tick = {Math.Round(StopwatchConstants.NanosecondsPerTick)} nanoseconds, 1 millisecond = {Math.Round(StopwatchConstants.TicksPerMillisecond)} ticks)";
+            $"{frequency} ({frequencyString}, 1 tick = {Math.Round(StopwatchTimeSpan.NanosecondsPerTick)} nanoseconds, 1 millisecond = {Math.Round(StopwatchTimeSpan.TicksPerMillisecond)} ticks)";
     }
 
     public static string GetCurrentDomainState()

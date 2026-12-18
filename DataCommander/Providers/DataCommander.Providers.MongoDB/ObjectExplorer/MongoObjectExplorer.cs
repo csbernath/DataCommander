@@ -3,7 +3,6 @@ using System.Data;
 using System.Data.Common;
 using System.Linq;
 using System.Threading;
-using System.Threading.Tasks;
 using DataCommander.Api;
 using DataCommander.Api.Connection;
 using MongoDB.Driver;

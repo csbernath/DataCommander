@@ -12,7 +12,6 @@ using Foundation.Data;
 using Foundation.Data.SqlClient;
 using Foundation.Log;
 using Microsoft.Data.SqlClient;
-using Microsoft.Extensions.Logging;
 using ILogger = Foundation.Log.ILogger;
 
 namespace DataCommander.Providers.SqlServer;
@@ -126,7 +125,7 @@ internal sealed class Connection : ConnectionBase
                 var estimated = (long)Math.Round(100.0 / percent * elapsed);
                 var estimatedRemaining = remainingPercent * elapsed / percent;
                 var infoMessage = new InfoMessage(localTime, InfoMessageSeverity.Verbose, null,
-                    $"Estimated time: {StopwatchTimeSpanFormat.Format(estimated, 0)} remaining time: {StopwatchTimeSpanFormat.Format(estimatedRemaining, 0)}, finishes at: {LocalTime.Default.Now.AddSeconds(estimatedRemaining * StopwatchConstants.SecondsPerTick)}");
+                    $"Estimated time: {StopwatchTimeSpanFormat.Format(estimated, 0)} remaining time: {StopwatchTimeSpanFormat.Format(estimatedRemaining, 0)}, finishes at: {LocalTime.Default.Now.AddSeconds(estimatedRemaining * StopwatchTimeSpan.SecondsPerTick)}");
                 infoMessages.Add(infoMessage);
             }
         }

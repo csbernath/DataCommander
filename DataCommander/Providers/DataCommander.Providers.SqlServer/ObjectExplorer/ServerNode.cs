@@ -2,12 +2,10 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
-using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using DataCommander.Api;
 using DataCommander.Api.Connection;
-using Foundation.Core;
 using Foundation.Data;
 using Foundation.Diagnostics.Measurement;
 using Foundation.Log;

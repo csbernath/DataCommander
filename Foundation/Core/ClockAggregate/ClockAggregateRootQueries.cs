@@ -21,7 +21,7 @@ public static class ClockAggregateRootQueries
             ArgumentNullException.ThrowIfNull(clock);
             var clockState = clock.GetAggregateState();
             var stopwatchTicks = stopwatchTimestamp - clockState.StopwatchTimestamp;
-            var timeSpanTicksDouble = stopwatchTicks * StopwatchConstants.TimeSpanTicksPerStopwatchTick;
+            var timeSpanTicksDouble = stopwatchTicks * StopwatchTimeSpan.TimeSpanTicksPerStopwatchTick;
             var timeSpanTicks = (long)Math.Round(timeSpanTicksDouble);
             var universalTime = clockState.UniversalDateTimeOffset.AddTicks(timeSpanTicks);
             return universalTime;
@@ -34,11 +34,11 @@ public static class ClockAggregateRootQueries
             var clockState = clock.GetAggregateState();
             var stopwatchTicks = stopwatchTimestamp - clockState.StopwatchTimestamp;
 
-            var environmentTicksDouble = stopwatchTicks * StopwatchConstants.MillisecondsPerTick;
+            var environmentTicksDouble = stopwatchTicks * StopwatchTimeSpan.MillisecondsPerTick;
             var environmentTicks = (long)Math.Round(environmentTicksDouble);
             var environmentTickCount64 = clockState.EnvironmentTickCount64 + environmentTicks;
 
-            var timeSpanTicksDouble = stopwatchTicks * StopwatchConstants.TimeSpanTicksPerStopwatchTick;
+            var timeSpanTicksDouble = stopwatchTicks * StopwatchTimeSpan.TimeSpanTicksPerStopwatchTick;
             var timeSpanTicks = (long)Math.Round(timeSpanTicksDouble);
             var universalDateTimeOffset = clockState.UniversalDateTimeOffset.AddTicks(timeSpanTicks);
 

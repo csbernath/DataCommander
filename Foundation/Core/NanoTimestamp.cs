@@ -19,7 +19,7 @@ public readonly struct NanoTimestamp
     {
         var referenceNanoTimestampTicksDouble = referenceUniversalTime.Ticks * 100.0;
         var stopwatchTicks = stopwatchTimestamp - referenceStopwatchTimestamp;
-        var seconds = (double) stopwatchTicks / StopwatchConstants.TicksPerSecond;
+        var seconds = (double) stopwatchTicks / StopwatchTimeSpan.TicksPerSecond;
         var nanoseconds = seconds * PowersOf10.Power9;
         var nanoTimestampTicksDouble = referenceNanoTimestampTicksDouble + nanoseconds;
         var nanoTimestampTicks = (ulong) nanoTimestampTicksDouble;

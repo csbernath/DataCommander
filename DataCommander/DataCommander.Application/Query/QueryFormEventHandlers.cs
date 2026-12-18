@@ -865,7 +865,7 @@ Please wait...";
                                     var dateTime = (DateTime)value;
                                     var ticks = dateTime.Ticks;
 
-                                    if (ticks % StopwatchConstants.TicksPerDay == 0)
+                                    if (ticks % StopwatchTimeSpan.TicksPerDay == 0)
                                         row["Value"] = dateTime.ToString("yyyy-MM-dd");
                                     else
                                         row["Value"] = dateTime.ToString("yyyy-MM-dd HH:mm:ss.fff");
