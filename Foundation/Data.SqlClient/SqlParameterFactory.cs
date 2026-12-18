@@ -68,6 +68,21 @@ public static class SqlParameterFactory
         };
         return parameter;
     }
+    
+    public static SqlParameter CreateStructured(string typeName, IReadOnlyCollection<SqlDataRecord> sqlDataRecords)
+    {
+        ArgumentNullException.ThrowIfNull(sqlDataRecords);
+        var parameter = new SqlParameter
+        {
+            SqlDbType = SqlDbType.Structured,
+            TypeName = typeName
+        };
+
+        if (sqlDataRecords.Count > 0)
+            parameter.Value = sqlDataRecords;
+
+        return parameter;
+    }    
 
     public static SqlParameter CreateStructured(string parameterName, string typeName, IReadOnlyCollection<SqlDataRecord> sqlDataRecords)
     {
