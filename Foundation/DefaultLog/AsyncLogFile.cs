@@ -20,6 +20,7 @@ internal sealed class AsyncLogFile(
 {
     private readonly LogFile _logFile = new(path, encoding, bufferSize, true, formatter, fileAttributes, dateTimeKind);
     private readonly ConcurrentQueue<LogEntry> _queue = new();
+    private readonly SemaphoreSlim _semaphore = new(1);    
     private Timer? _timer;
 
     string? ILogFile.FileName => _logFile.FileName;
@@ -35,10 +36,15 @@ internal sealed class AsyncLogFile(
 
     public void Flush()
     {
-        while (_queue.TryDequeue(out var logEntry))
+        var entered = _semaphore.Wait(0);
+        if (entered)
         {
-            var text = formatter.Format(logEntry);
-            _logFile.Write(logEntry.CreationTime, text);
+            while (_queue.TryDequeue(out var logEntry))
+            {
+                var text = formatter.Format(logEntry);
+                _logFile.Write(logEntry.CreationTime, text);
+            }
+            _semaphore.Release();            
         }
     }
 

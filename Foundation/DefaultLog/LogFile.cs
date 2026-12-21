@@ -70,8 +70,18 @@ internal sealed class LogFile(
             Open(dateTime);
         }
 
-        var array = encoding.GetBytes(text);
-        _fileStream!.Write(array, 0, array.Length);
+        if (text.Length <= 128)
+        {
+            Span<byte> bytes = stackalloc byte[256];
+            var length = encoding.GetBytes(text.AsSpan(), bytes);
+            var slice = bytes[..length];
+            _fileStream!.Write(slice);
+        }
+        else
+        {
+            var array = encoding.GetBytes(text);
+            _fileStream!.Write(array, 0, array.Length);
+        }
 
         if (autoFlush)
             _fileStream.Flush();
