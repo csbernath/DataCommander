@@ -2,7 +2,7 @@
 
 namespace Foundation.Core;
 
-public struct StopwatchTimeSpanParts
+public readonly struct StopwatchTimeSpanParts
 {
     private readonly long _days;
     private readonly byte _hours;
@@ -21,10 +21,10 @@ public struct StopwatchTimeSpanParts
 
     public StopwatchTimeSpanParts(long ticks)
     {
-        var (days, remainingTicks) = Divide(ticks, StopwatchTimeSpan.TicksPerDay);
-        (var hours, remainingTicks) = Divide(remainingTicks, StopwatchTimeSpan.TicksPerHour);
-        (var minutes, remainingTicks) = Divide(remainingTicks, StopwatchTimeSpan.TicksPerMinute);
-        (var seconds, remainingTicks) = Divide(remainingTicks, StopwatchTimeSpan.TicksPerSecond);
+        var (days, remainingTicks) = Math.DivRem(ticks, StopwatchTimeSpan.TicksPerDay);
+        (var hours, remainingTicks) = Math.DivRem(remainingTicks, StopwatchTimeSpan.TicksPerHour);
+        (var minutes, remainingTicks) = Math.DivRem(remainingTicks, StopwatchTimeSpan.TicksPerMinute);
+        (var seconds, remainingTicks) = Math.DivRem(remainingTicks, StopwatchTimeSpan.TicksPerSecond);
 
         _days = days;
         _hours = (byte)hours;
@@ -41,35 +41,15 @@ public struct StopwatchTimeSpanParts
 
     public StopwatchTimeSpanParts Round(int scale)
     {
-        var multiplier = Pow10(scale);
         var fractionSeconds = (double)_fractionTicks / StopwatchTimeSpan.TicksPerSecond;
-        var multipliedFractionSeconds = multiplier * fractionSeconds;
-        var roundedFraction = (long)Math.Round(multipliedFractionSeconds);
-
-        var seconds = _seconds;
-        if (roundedFraction == multiplier)
-        {
-            ++seconds;
-            roundedFraction = 0;
-        }
-
-        var roundedFractionSeconds = (double)roundedFraction / multiplier;
-
+        var roundedFractionSeconds = Math.Round(fractionSeconds, scale);
+     
         var roundedTicks =
             _days * StopwatchTimeSpan.TicksPerDay +
             _hours * StopwatchTimeSpan.TicksPerHour +
             _minutes * StopwatchTimeSpan.TicksPerMinute +
-            (seconds + roundedFractionSeconds) * StopwatchTimeSpan.TicksPerSecond;
-
+            (_seconds + roundedFractionSeconds) * StopwatchTimeSpan.TicksPerSecond;
+        
         return new StopwatchTimeSpanParts((long)roundedTicks);
     }
-
-    private static (long quotient, long remainder) Divide(long dividend, long divisor)
-    {
-        var quotient = dividend / divisor;
-        var remainder = dividend % divisor;
-        return (quotient, remainder);
-    }
-    
-    private static long Pow10(int pow) => PowersOf10.Array[pow];    
 }

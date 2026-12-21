@@ -54,17 +54,27 @@ public class StopwatchTimeSpanTests
     public void Test6()
     {
         var stopwatchTimeSpan = new StopwatchTimeSpan(1, 23, 59, 59, 999);
-        var x = StopwatchTimeSpanFormat.Format(stopwatchTimeSpan.Ticks, 4);
-        var y = StopwatchTimeSpan.ToString(stopwatchTimeSpan.Ticks, 4);
-        //var timeSpan = StopwatchTimeSpan.ToTimeSpan(roundedTicks);
-
-        //var x = StopwatchTimeSpanFormat.Format(ticks, 2);
+        var x = StopwatchTimeSpanFormat.Format(stopwatchTimeSpan.Ticks, 0);
+        Assert.Equal("2.00:00:00", x);
+        
+        x = StopwatchTimeSpanFormat.Format(stopwatchTimeSpan.Ticks, 1);
+        Assert.Equal("2.00:00:00.0", x);
+        
+        x = StopwatchTimeSpanFormat.Format(stopwatchTimeSpan.Ticks, 2);
+        Assert.Equal("2.00:00:00.00", x);
+        
+        x = StopwatchTimeSpanFormat.Format(stopwatchTimeSpan.Ticks, 3);
+        Assert.Equal("1.23:59:59.999", x);
+        
+        x = StopwatchTimeSpanFormat.Format(stopwatchTimeSpan.Ticks, 4);
+        Assert.Equal("1.23:59:59.9990", x);
     }
     
     [Fact]
     public void Test7()
     {
         var stopwatchTimeSpan = new StopwatchTimeSpan(0, 0, 0, 0, 0, 0, 100);
-        var x = stopwatchTimeSpan.ToString(18);
+        var x = stopwatchTimeSpan.ToString(8);        
+        x = stopwatchTimeSpan.ToString(18);
     }    
 }

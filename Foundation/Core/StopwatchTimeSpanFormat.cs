@@ -13,32 +13,32 @@ public static class StopwatchTimeSpanFormat
 
     private static string Format(StopwatchTimeSpanParts stopwatchTimeSpanParts, int scale)
     {
-        var sb = new StringBuilder();
+        var stringBuilder = new StringBuilder();
         if (stopwatchTimeSpanParts.Days > 0)
         {
-            sb.Append(stopwatchTimeSpanParts.Days);
-            sb.Append('.');
+            stringBuilder.Append(stopwatchTimeSpanParts.Days);
+            stringBuilder.Append('.');
         }
 
         if (stopwatchTimeSpanParts.Days > 0 || stopwatchTimeSpanParts.Hours > 0)
         {
-            sb.Append(ToTwoDigitString(stopwatchTimeSpanParts.Hours));
-            sb.Append(':');
+            stringBuilder.Append(ToTwoDigitString(stopwatchTimeSpanParts.Hours));
+            stringBuilder.Append(':');
         }
 
-        sb.Append(ToTwoDigitString(stopwatchTimeSpanParts.Minutes));
-        sb.Append(':');
-        sb.Append(ToTwoDigitString(stopwatchTimeSpanParts.Seconds));
+        stringBuilder.Append(ToTwoDigitString(stopwatchTimeSpanParts.Minutes));
+        stringBuilder.Append(':');
+        stringBuilder.Append(ToTwoDigitString(stopwatchTimeSpanParts.Seconds));
 
         if (scale > 0)
         {
-            sb.Append('.');
+            stringBuilder.Append('.');
             var multiplier = Pow10(scale);
             var multipliedSeconds = multiplier * stopwatchTimeSpanParts.FractionTicks / StopwatchTimeSpan.TicksPerSecond;
-            sb.Append(multipliedSeconds.ToString().PadLeft(scale, '0'));
+            stringBuilder.Append(multipliedSeconds.ToString().PadLeft(scale, '0'));
         }
 
-        return sb.ToString();
+        return stringBuilder.ToString();
     }
 
     private static string ToTwoDigitString(byte value) => value.ToString().PadLeft(2, '0');

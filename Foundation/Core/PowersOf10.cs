@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Foundation.Core;
+﻿namespace Foundation.Core;
 
 public static class PowersOf10
 {
@@ -24,7 +22,7 @@ public static class PowersOf10
     public const long Power17 = Power16 * Power1;
     public const long Power18 = Power17 * Power1;
 
-    [CLSCompliant(false)] public static readonly long[] Array =
+    public static readonly long[] Array =
     [
         Power0,
         Power1,
@@ -34,7 +32,7 @@ public static class PowersOf10
         Power5,
         Power6,
         Power7,
-        Power0,
+        Power8,
         Power9,
         Power10,
         Power11,
