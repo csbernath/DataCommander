@@ -1,47 +1,104 @@
-﻿using System.Text;
+﻿using System;
+using System.Runtime.CompilerServices;
 
 namespace Foundation.Core;
 
 public static class StopwatchTimeSpanFormat
 {
-    public static string Format(long ticks, int scale)
+    private static ReadOnlySpan<char> FirstDigit =>
+    [
+        '0', '0', '0', '0', '0', '0', '0', '0', '0', '0',
+        '1', '1', '1', '1', '1', '1', '1', '1', '1', '1',
+        '2', '2', '2', '2', '2', '2', '2', '2', '2', '2',
+        '3', '3', '3', '3', '3', '3', '3', '3', '3', '3',
+        '4', '4', '4', '4', '4', '4', '4', '4', '4', '4',
+        '5', '5', '5', '5', '5', '5', '5', '5', '5', '5'
+    ];
+
+    private static ReadOnlySpan<char> SecondDigit =>
+    [
+        '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+        '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+        '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+        '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+        '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+        '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'
+    ];
+    
+    public static void Format(long ticks, int scale, ref SpanStringBuilder stringBuilder)
     {
-        var timeSpanParts = new StopwatchTimeSpanParts(ticks);
-        var roundedTimeSpanParts = timeSpanParts.Round(scale);
-        return Format(roundedTimeSpanParts, scale);
+        var secondsDouble = (double)ticks / StopwatchTimeSpan.TicksPerSecond;
+        var roundedSeconds = Math.Round(secondsDouble, scale);
+        var roundedTicks = (long)(roundedSeconds * StopwatchTimeSpan.TicksPerSecond);
+
+        var (days, remainingTicks) = Math.DivRem(roundedTicks, StopwatchTimeSpan.TicksPerDay);
+        (var hours, remainingTicks) = Math.DivRem(remainingTicks, StopwatchTimeSpan.TicksPerHour);
+        (var minutes, remainingTicks) = Math.DivRem(remainingTicks, StopwatchTimeSpan.TicksPerMinute);
+        (var seconds, remainingTicks) = Math.DivRem(remainingTicks, StopwatchTimeSpan.TicksPerSecond);
+
+        Format(days, (byte)hours, (byte)minutes, (byte)seconds, remainingTicks, scale, ref stringBuilder);
     }
 
-    private static string Format(StopwatchTimeSpanParts stopwatchTimeSpanParts, int scale)
+    public static string Format(long ticks, int scale)
     {
-        var stringBuilder = new StringBuilder();
-        if (stopwatchTimeSpanParts.Days > 0)
+        var spanStringBuilder = new SpanStringBuilder(stackalloc char[20]);
+        Format(ticks, scale, ref spanStringBuilder);
+        return spanStringBuilder.AsSpan().ToString();
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static void Format(long days, byte hours, byte minutes, byte seconds, long fractionTicks, int scale, ref SpanStringBuilder stringBuilder)
+    {
+        if (days > 0)
         {
-            stringBuilder.Append(stopwatchTimeSpanParts.Days);
+            stringBuilder.Append(days);
             stringBuilder.Append('.');
         }
 
-        if (stopwatchTimeSpanParts.Days > 0 || stopwatchTimeSpanParts.Hours > 0)
+        if (days > 0 || hours > 0)
         {
-            stringBuilder.Append(ToTwoDigitString(stopwatchTimeSpanParts.Hours));
+            AppendTwoDigits(hours, ref stringBuilder);
             stringBuilder.Append(':');
         }
 
-        stringBuilder.Append(ToTwoDigitString(stopwatchTimeSpanParts.Minutes));
+        AppendTwoDigits(minutes, ref stringBuilder);
         stringBuilder.Append(':');
-        stringBuilder.Append(ToTwoDigitString(stopwatchTimeSpanParts.Seconds));
+        AppendTwoDigits(seconds, ref stringBuilder);
 
         if (scale > 0)
         {
             stringBuilder.Append('.');
-            var multiplier = Pow10(scale);
-            var multipliedSeconds = multiplier * stopwatchTimeSpanParts.FractionTicks / StopwatchTimeSpan.TicksPerSecond;
-            stringBuilder.Append(multipliedSeconds.ToString().PadLeft(scale, '0'));
+            AppendFraction(fractionTicks, scale, ref stringBuilder);
         }
-
-        return stringBuilder.ToString();
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static void AppendFraction(long fractionTicks, int scale, ref SpanStringBuilder stringBuilder)
+    {
+        var multiplier = Pow10(scale);
+        var multipliedSeconds = multiplier * fractionTicks / StopwatchTimeSpan.TicksPerSecond;
+        Span<char> destination = stackalloc char[20];
+        var succeeded = multipliedSeconds.TryFormat(destination, out var charsWritten);
+        if (succeeded)
+        {
+            var padLeftCount = scale - charsWritten;
+            stringBuilder.Append('0', padLeftCount);
+            
+            var digits = destination.Slice(0, charsWritten);
+            stringBuilder.Append(digits);
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static void AppendTwoDigits(byte value, ref SpanStringBuilder stringBuilder)
+    {
+        stringBuilder.Append(FirstDigit[value]);
+        stringBuilder.Append(SecondDigit[value]);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static string ToTwoDigitString(byte value) => value.ToString().PadLeft(2, '0');
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static long Pow10(int pow) => PowersOf10.Array[pow];
 }
