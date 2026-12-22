@@ -4,8 +4,10 @@
     <Project Path="Foundation/Assertions/Foundation.Assertions.csproj" />
     <Project Path="Foundation/Collections/Foundation.Collections.csproj" />
     <Project Path="Foundation/Configuration/Foundation.Configuration.csproj" />
+    <Project Path="Foundation/Core.Benchmarks/Foundation.Core.Benchmarks.csproj" />
     <Project Path="Foundation/Core.Tests/Foundation.Core.Tests.csproj" />
     <Project Path="Foundation/Core/Foundation.Core.csproj" />
+    <Project Path="Foundation/Data.SqlClient.Test/Foundation.Data.SqlClient.Test.csproj" />
     <Project Path="Foundation/Data.SqlClient/Foundation.Data.SqlClient.csproj" />
     <Project Path="Foundation/Data/Foundation.Data.csproj" />
     <Project Path="Foundation/DefaultLog/Foundation.DefaultLog.csproj" />
@@ -16,6 +18,7 @@
     <Project Path="Foundation/InternalLog/Foundation.InternalLog.csproj" />
     <Project Path="Foundation/IO/Foundation.IO.csproj" />
     <Project Path="Foundation/Linq/Foundation.Linq.csproj" />
+    <Project Path="Foundation/Log.Tests/Foundation.Log.Tests.csproj" />
     <Project Path="Foundation/Log/Foundation.Log.csproj" />
     <Project Path="Foundation/Text/Foundation.Text.csproj" />
     <Project Path="Foundation/Threading/Foundation.Threading.csproj" />

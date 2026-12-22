@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using System.Xml;
 using Foundation.Log;
 
@@ -43,6 +44,8 @@ internal sealed class XmlLogFormatter : ILogFormatter
         WriteTo(entry, xmlTextWriter);
         return textWriter.ToString();
     }
+
+    public bool TryFormat(LogEntry entry, Span<char> destination, out int charsWritten) => throw new NotImplementedException();
 
     string ILogFormatter.End() => "</logEntries>\r\n";
 }

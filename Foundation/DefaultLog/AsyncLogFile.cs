@@ -39,10 +39,26 @@ internal sealed class AsyncLogFile(
         var entered = _semaphore.Wait(0);
         if (entered)
         {
+            Span<char> charBuffer = stackalloc char[256];
+            Span<byte> byteBuffer = stackalloc byte[512];            
+            
             while (_queue.TryDequeue(out var logEntry))
             {
-                var text = formatter.Format(logEntry);
-                _logFile.Write(logEntry.CreationTime, text);
+                if (logEntry.Message.Length <= 128)
+                {
+                    var succeeded = formatter.TryFormat(logEntry, charBuffer, out var charsWritten);
+                    Assert.IsTrue(succeeded);
+                    var chars = charBuffer.Slice(0, charsWritten);
+                    succeeded = _logFile.Encoding.TryGetBytes(chars, byteBuffer, out var bytesWritten);
+                    Assert.IsTrue(succeeded);
+                    var bytes = byteBuffer.Slice(0, bytesWritten);
+                    _logFile.Write(logEntry.CreationTime, bytes);
+                }
+                else
+                {
+                    var text = formatter.Format(logEntry);
+                    _logFile.Write(logEntry.CreationTime, text);                    
+                }
             }
             _semaphore.Release();            
         }

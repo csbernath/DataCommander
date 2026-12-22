@@ -1,6 +1,4 @@
-﻿using Foundation.Core;
-
-namespace Core.Tests;
+﻿namespace Core.Tests;
 
 public class StopwatchTimeSpanFormatTests
 {

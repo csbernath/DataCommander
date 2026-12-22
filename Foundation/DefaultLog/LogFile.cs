@@ -60,6 +60,8 @@ internal sealed class LogFile(
         }
     }
 
+    public Encoding Encoding => encoding;
+
     public void Write(DateTime dateTime, string text)
     {
         if (_fileStream == null)
@@ -86,6 +88,22 @@ internal sealed class LogFile(
         if (autoFlush)
             _fileStream.Flush();
     }
+    
+    public void Write(DateTime dateTime, ReadOnlySpan<byte> bytes)
+    {
+        if (_fileStream == null)
+            Open(dateTime);
+        else if (dateTime.Date != _date)
+        {
+            Close();
+            Open(dateTime);
+        }
+        
+        _fileStream!.Write(bytes);
+
+        if (autoFlush)
+            _fileStream.Flush();
+    }    
 
     public string? FileName => _fileName;
 

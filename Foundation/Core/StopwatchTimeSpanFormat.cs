@@ -51,23 +51,23 @@ public static class StopwatchTimeSpanFormat
     {
         if (days > 0)
         {
-            stringBuilder.Append(days);
-            stringBuilder.Append('.');
+            stringBuilder.TryAppend(days);
+            stringBuilder.TryAppend('.');
         }
 
         if (days > 0 || hours > 0)
         {
             AppendTwoDigits(hours, ref stringBuilder);
-            stringBuilder.Append(':');
+            stringBuilder.TryAppend(':');
         }
 
         AppendTwoDigits(minutes, ref stringBuilder);
-        stringBuilder.Append(':');
+        stringBuilder.TryAppend(':');
         AppendTwoDigits(seconds, ref stringBuilder);
 
         if (scale > 0)
         {
-            stringBuilder.Append('.');
+            stringBuilder.TryAppend('.');
             AppendFraction(fractionTicks, scale, ref stringBuilder);
         }
     }
@@ -82,18 +82,18 @@ public static class StopwatchTimeSpanFormat
         if (succeeded)
         {
             var padLeftCount = scale - charsWritten;
-            stringBuilder.Append('0', padLeftCount);
+            stringBuilder.TryAppend('0', padLeftCount);
             
             var digits = destination.Slice(0, charsWritten);
-            stringBuilder.Append(digits);
+            stringBuilder.TryAppend(digits);
         }
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static void AppendTwoDigits(byte value, ref SpanStringBuilder stringBuilder)
     {
-        stringBuilder.Append(FirstDigit[value]);
-        stringBuilder.Append(SecondDigit[value]);
+        stringBuilder.TryAppend(FirstDigit[value]);
+        stringBuilder.TryAppend(SecondDigit[value]);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
