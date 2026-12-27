@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Buffers;
 using System.Collections.Concurrent;
 using System.IO;
 using System.Text;
@@ -36,32 +37,70 @@ internal sealed class AsyncLogFile(
 
     public void Flush()
     {
-        var entered = _semaphore.Wait(0);
-        if (entered)
+        if (!_queue.IsEmpty)
         {
-            Span<char> charBuffer = stackalloc char[256];
-            Span<byte> byteBuffer = stackalloc byte[512];            
-            
-            while (_queue.TryDequeue(out var logEntry))
+            var entered = _semaphore.Wait(0);
+            if (entered)
             {
-                if (logEntry.Message.Length <= 128)
+                if (!_queue.IsEmpty)
                 {
-                    var succeeded = formatter.TryFormat(logEntry, charBuffer, out var charsWritten);
-                    Assert.IsTrue(succeeded);
-                    var chars = charBuffer.Slice(0, charsWritten);
-                    succeeded = _logFile.Encoding.TryGetBytes(chars, byteBuffer, out var bytesWritten);
-                    Assert.IsTrue(succeeded);
-                    var bytes = byteBuffer.Slice(0, bytesWritten);
-                    _logFile.Write(logEntry.CreationTime, bytes);
+                    Span<byte> buffer = stackalloc byte[512];
+
+                    while (_queue.TryDequeue(out var logEntry))
+                    {
+                        var length = GetApproximateLength(logEntry);
+
+                        switch (length)
+                        {
+                            case <= 256:
+                                FormatAndWrite(logEntry, buffer);
+                                break;
+                            case <= 65535:
+                            {
+                                var pooledBuffer = ArrayPool<byte>.Shared.Rent(length);
+                                try
+                                {
+                                    FormatAndWrite(logEntry, pooledBuffer);
+                                }
+                                finally
+                                {
+                                    ArrayPool<byte>.Shared.Return(pooledBuffer);
+                                }
+
+                                break;
+                            }
+                            default:
+                            {
+                                var text = formatter.Format(logEntry);
+                                _logFile.Write(logEntry.CreationTime, text);
+                                break;
+                            }
+                        }
+                    }
                 }
-                else
-                {
-                    var text = formatter.Format(logEntry);
-                    _logFile.Write(logEntry.CreationTime, text);                    
-                }
+
+                _semaphore.Release();
             }
-            _semaphore.Release();            
         }
+    }
+
+    private static int GetApproximateLength(LogEntry logEntry)
+    {
+        var length =
+            (logEntry.LogName?.Length ?? 0) +
+            (logEntry.ThreadName?.Length ?? 0) +
+            (logEntry.HostName?.Length ?? 0) +
+            (logEntry.UserName?.Length ?? 0) +
+            logEntry.Message.Length;
+        return length;
+    }
+
+    private void FormatAndWrite(LogEntry logEntry, Span<byte> buffer)
+    {
+        var succeeded = formatter.TryFormat(logEntry, buffer, out var bytesWritten);
+        Assert.IsTrue(succeeded);
+        var bytes = buffer[..bytesWritten];
+        _logFile.Write(logEntry.CreationTime, bytes);
     }
 
     public void Close()

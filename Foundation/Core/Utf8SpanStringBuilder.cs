@@ -33,6 +33,19 @@ public ref struct Utf8SpanStringBuilder
     public bool TryAppend<T>(T value) where T : IUtf8SpanFormattable => TryAppend(value, default, null);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public bool TryAppend(scoped ReadOnlySpan<char> value)
+    {
+        var destination = _buffer[_position..];
+        var succeeded = Encoding.UTF8.TryGetBytes(value, destination, out var bytesWritten);
+        if (succeeded)
+            _position += bytesWritten;
+        return succeeded;
+    }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public bool TryAppendLine() => TryAppend(Environment.NewLine);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool TryAppend(char value, int repeatCount)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(repeatCount);

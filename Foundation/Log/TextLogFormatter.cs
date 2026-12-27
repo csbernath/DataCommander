@@ -66,14 +66,70 @@ public sealed class TextLogFormatter : ILogFormatter
         
         succeeded = spanStringBuilder.TryAppend(entry.Message);
         if (!succeeded) return succeeded;
-        
-        succeeded = spanStringBuilder.TryAppend('\r');
-        if (!succeeded) return succeeded;
-        
-        succeeded = spanStringBuilder.TryAppend('\n');
+
+        succeeded = spanStringBuilder.TryAppendLine();
         if (!succeeded) return succeeded;
 
         charsWritten = spanStringBuilder.Length;
+
+        return succeeded;
+    }
+
+    public bool TryFormat(LogEntry entry, Span<byte> utf8Destination, out int bytesWritten)
+    {
+        var logLevelChar = GetLogLevelChar(entry);
+        var utf8SpanStringBuilder = new Utf8SpanStringBuilder(utf8Destination);
+        bytesWritten = 0;
+        
+        var succeeded = utf8SpanStringBuilder.TryAppend('[');
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppend($"{entry.CreationTime:HH:mm:ss.fff}");
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppend('|');
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppend(entry.Id);
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppend('|');
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppend(logLevelChar);
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppend('|');
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppend(entry.ThreadName);
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppend(',');
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppend(entry.ManagedThreadId);
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppend('|');
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppend(entry.LogName);
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppend(']');
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppend(' ');
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppend(entry.Message);
+        if (!succeeded) return succeeded;
+        
+        succeeded = utf8SpanStringBuilder.TryAppendLine();
+        if (!succeeded) return succeeded;
+
+        bytesWritten = utf8SpanStringBuilder.Length;
 
         return succeeded;
     }

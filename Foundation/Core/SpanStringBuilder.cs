@@ -41,6 +41,9 @@ public ref struct SpanStringBuilder
             _position += value.Length;
         return succeeded;
     }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public bool TryAppendLine() => TryAppend(Environment.NewLine);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool TryAppend(char value, int repeatCount)

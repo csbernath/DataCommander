@@ -46,6 +46,7 @@ internal sealed class XmlLogFormatter : ILogFormatter
     }
 
     public bool TryFormat(LogEntry entry, Span<char> destination, out int charsWritten) => throw new NotImplementedException();
+    public bool TryFormat(LogEntry entry, Span<byte> utf8Destination, out int bytesWritten) => throw new NotImplementedException();
 
     string ILogFormatter.End() => "</logEntries>\r\n";
 }
