@@ -5,15 +5,8 @@ namespace Foundation.Log;
 
 public sealed class TextLogFormatter : ILogFormatter
 {
-    internal static string Format(LogEntry entry)
-    {
-        var logLevelChar = GetLogLevelChar(entry);
-        var result =
-            $"[{entry.CreationTime:HH:mm:ss.fff}|{entry.Id}|{logLevelChar}|{entry.ThreadName},{entry.ManagedThreadId}|{entry.LogName}] {entry.Message}\r\n";
-        return result;
-    }
-
     string? ILogFormatter.Begin() => null;
+
     string ILogFormatter.Format(LogEntry entry) => Format(entry);
 
     bool ILogFormatter.TryFormat(LogEntry entry, Span<char> destination, out int charsWritten)
@@ -135,6 +128,14 @@ public sealed class TextLogFormatter : ILogFormatter
     }
 
     string? ILogFormatter.End() => null;
+
+    private static string Format(LogEntry entry)
+    {
+        var logLevelChar = GetLogLevelChar(entry);
+        var result =
+            $"[{entry.CreationTime:HH:mm:ss.fff}|{entry.Id}|{logLevelChar}|{entry.ThreadName},{entry.ManagedThreadId}|{entry.LogName}] {entry.Message}\r\n";
+        return result;
+    }
 
     private static char GetLogLevelChar(LogEntry entry)
     {

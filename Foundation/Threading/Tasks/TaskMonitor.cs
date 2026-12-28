@@ -16,16 +16,16 @@ public static class TaskMonitor
 
     private static readonly StringTableColumnInfo<TaskInfo>[] Columns =
     [
-        StringTableColumnInfo.Create<TaskInfo, int>("Id", StringTableColumnAlign.Right, s => s.Id),
+        StringTableColumnInfoFactory.Create<TaskInfo, int>("Id", StringTableColumnAlign.Right, s => s.Id),
         new("Name", StringTableColumnAlign.Left, s => s.Name),
-        StringTableColumnInfo.Create<TaskInfo, int?>("ManagedThreadId", StringTableColumnAlign.Right, s => s.ManagedThreadId),
-        StringTableColumnInfo.Create<TaskInfo, bool?>("IsThreadPoolThread", StringTableColumnAlign.Left, s => s.IsThreadPoolThread),
+        StringTableColumnInfoFactory.Create<TaskInfo, int?>("ManagedThreadId", StringTableColumnAlign.Right, s => s.ManagedThreadId),
+        StringTableColumnInfoFactory.Create<TaskInfo, bool?>("IsThreadPoolThread", StringTableColumnAlign.Left, s => s.IsThreadPoolThread),
         new("CreationTime", StringTableColumnAlign.Left, s => ToString(s.CreationTime)),
         new("StartTime", StringTableColumnAlign.Left, s => ToString(s.StartTime)),
         new("CompletedTime", StringTableColumnAlign.Left, s => ToString(s.CompletedTime)),
-        StringTableColumnInfo.Create<TaskInfo, TimeSpan?>("CompletedTimeSpan", StringTableColumnAlign.Left, s => s.CompletedTimeSpan),
-        StringTableColumnInfo.Create<TaskInfo, bool>("IsAlive", StringTableColumnAlign.Left, s => s.IsAlive),
-        StringTableColumnInfo.Create<TaskInfo, bool>("IsCompleted", StringTableColumnAlign.Left, s => s.IsCompleted)
+        StringTableColumnInfoFactory.Create<TaskInfo, TimeSpan?>("CompletedTimeSpan", StringTableColumnAlign.Left, s => s.CompletedTimeSpan),
+        StringTableColumnInfoFactory.Create<TaskInfo, bool>("IsAlive", StringTableColumnAlign.Left, s => s.IsAlive),
+        StringTableColumnInfoFactory.Create<TaskInfo, bool>("IsCompleted", StringTableColumnAlign.Left, s => s.IsCompleted)
     ];
 
     public static int Count => Tasks.Count;

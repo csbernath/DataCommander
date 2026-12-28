@@ -14,17 +14,17 @@ public sealed class GarbageMonitor(string garbageMonitorName)
 {
     private static readonly StringTableColumnInfo<MonitoredObjectState>[] Columns =
     [
-        StringTableColumnInfo.CreateRight<MonitoredObjectState, long>("Id", i => i.MonitoredObject.Id),
-        StringTableColumnInfo.CreateLeft<MonitoredObjectState>("Name", i => i.MonitoredObject.Name),
-        StringTableColumnInfo.CreateLeft<MonitoredObjectState>("TypeName", i => i.MonitoredObject.TypeName),
-        StringTableColumnInfo.CreateRight<MonitoredObjectState, int>("Size", i => i.MonitoredObject.Size),
-        StringTableColumnInfo.CreateRight<MonitoredObjectState>("Time",
+        StringTableColumnInfoFactory.CreateRight<MonitoredObjectState, long>("Id", i => i.MonitoredObject.Id),
+        StringTableColumnInfoFactory.CreateLeft<MonitoredObjectState>("Name", i => i.MonitoredObject.Name),
+        StringTableColumnInfoFactory.CreateLeft<MonitoredObjectState>("TypeName", i => i.MonitoredObject.TypeName),
+        StringTableColumnInfoFactory.CreateRight<MonitoredObjectState, int>("Size", i => i.MonitoredObject.Size),
+        StringTableColumnInfoFactory.CreateRight<MonitoredObjectState>("Time",
             i => i.MonitoredObject.Time.ToString("HH:mm:ss.fff", CultureInfo.InvariantCulture)),
-        StringTableColumnInfo.CreateRight<MonitoredObjectState>("DisposeTime",
+        StringTableColumnInfoFactory.CreateRight<MonitoredObjectState>("DisposeTime",
             i => i.MonitoredObject.DisposeTime?.ToString("HH:mm:ss.fff", CultureInfo.InvariantCulture)),
-        StringTableColumnInfo.CreateRight<MonitoredObjectState>("Age", i => StopwatchTimeSpanFormat.Format(i.GetAge(), 3)),
-        StringTableColumnInfo.CreateLeft<MonitoredObjectState, bool>("IsAlive", i => i.MonitoredObject.WeakReference.IsAlive),
-        StringTableColumnInfo.CreateRight<MonitoredObjectState, int?>("Generation", i => i.GetGeneration())
+        StringTableColumnInfoFactory.CreateRight<MonitoredObjectState>("Age", i => StopwatchTimeSpanFormat.Format(i.GetAge(), 3)),
+        StringTableColumnInfoFactory.CreateLeft<MonitoredObjectState, bool>("IsAlive", i => i.MonitoredObject.WeakReference.IsAlive),
+        StringTableColumnInfoFactory.CreateRight<MonitoredObjectState, int?>("Generation", i => i.GetGeneration())
     ];
     public static readonly GarbageMonitor Default = new("Default");
 

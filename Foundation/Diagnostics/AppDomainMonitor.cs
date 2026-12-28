@@ -20,13 +20,13 @@ public static class AppDomainMonitor
     private static readonly StringTableColumnInfo<AssemblyInfo>[] Columns =
     [
         new("Name", StringTableColumnAlign.Left, assemblyInfo => assemblyInfo.Name),
-        StringTableColumnInfo.Create<AssemblyInfo, Version?>("FileVersion", StringTableColumnAlign.Left, assemblyInfo => assemblyInfo.FileVersion),
-        StringTableColumnInfo.Create<AssemblyInfo, Version?>("Version", StringTableColumnAlign.Left, assemblyInfo => assemblyInfo.Version),
+        StringTableColumnInfoFactory.Create<AssemblyInfo, Version?>("FileVersion", StringTableColumnAlign.Left, assemblyInfo => assemblyInfo.FileVersion),
+        StringTableColumnInfoFactory.Create<AssemblyInfo, Version?>("Version", StringTableColumnAlign.Left, assemblyInfo => assemblyInfo.Version),
         new("Date", StringTableColumnAlign.Left, assemblyInfo => assemblyInfo.Date?.ToString("yyyy-MM-dd HH:mm:ss")),
         new("PublicKeyToken", StringTableColumnAlign.Left, assemblyInfo => assemblyInfo.PublicKeyToken),
         new("ImageRuntimeVersion", StringTableColumnAlign.Left, assemblyInfo => assemblyInfo.ImageRuntimeVersion),
         new("Location", StringTableColumnAlign.Left, assemblyInfo => assemblyInfo.Location),
-        StringTableColumnInfo.CreateLeft<AssemblyInfo, bool>("IsDynamic", i => i.IsDynamic)
+        StringTableColumnInfoFactory.CreateLeft<AssemblyInfo, bool>("IsDynamic", i => i.IsDynamic)
     ];
 
     public static string GetEnvironmentInfo()
